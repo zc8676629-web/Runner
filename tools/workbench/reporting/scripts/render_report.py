@@ -125,15 +125,20 @@ def validate_source(data, collection="bugs"):
         data.get("sourceUrl") or data.get("metadata", {}).get("sourceUrl") or parent.get("url", "")
     )
     parsed = urlparse(source_url)
-    if (
-        parsed.scheme != "https"
-        or not parsed.hostname
-        or not (parsed.hostname == "gitee.com" or parsed.hostname.endswith(".gitee.com"))
-        or parsed.username
-        or parsed.password
-        or parse_qs(parsed.query).get("issue") != [parent["ident"]]
-    ):
-        raise ValueError("Gitee parent URL does not match parent identity")
+    local = data.get("sourceType") == "workbench"
+    if local:
+        if collection != "bugs" or source_url:
+            raise ValueError("Invalid local report source")
+    else:
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or not (parsed.hostname == "gitee.com" or parsed.hostname.endswith(".gitee.com"))
+            or parsed.username
+            or parsed.password
+            or parse_qs(parsed.query).get("issue") != [parent["ident"]]
+        ):
+            raise ValueError("Gitee parent URL does not match parent identity")
     page = data.get("pagination", data.get("metadata", {}).get("pagination", {}))
     total = page.get("totalChildren", page.get("totalCount"))
     listed = page.get("listedChildren", page.get("uniqueChildCount"))
@@ -148,7 +153,7 @@ def validate_source(data, collection="bugs"):
         ):
             raise ValueError("Pagination page count mismatch")
     audit = data.get("readAudit", {})
-    if audit.get("methods") != ["GET"]:
+    if audit.get("methods") != ([] if local else ["GET"]):
         raise ValueError("Export is not GET-only")
     if audit.get("cancelledDetailRequests", 0):
         raise ValueError("Cancelled details were requested")
@@ -296,14 +301,15 @@ class ImageStore:
         return uri
 
 
-def markdown_fallback(text):
+def markdown_fallback(text, *, local=False):
     out = []
     in_list = False
 
     def inline(line):
         parts = []
         last = 0
-        for m in re.finditer(r'!\[([^\]]*)\]\((https?://[^\s)]+)(?:\s+"[^"]*")?\)', line):
+        image_source = r"runner-asset:[a-f0-9]{64}" if local else r"https?://[^\s)]+"
+        for m in re.finditer(r'!\[([^\]]*)\]\((' + image_source + r')(?:\s+"[^"]*")?\)', line):
             parts.append(H(line[last : m.start()]))
             parts.append('<img src="' + H(m.group(2)) + '" alt="' + H(m.group(1)) + '">')
             last = m.end()
@@ -405,10 +411,10 @@ def group_evidence(body):
     return re.sub(rf"{paragraph}(?:\s*{paragraph})*", group, body, flags=re.I)
 
 
-def render_body(bug, store):
+def render_body(bug, store, *, local=False):
     body = bug.get("description_html")
     if body is None:
-        body = markdown_fallback(bug.get("description"))
+        body = markdown_fallback(bug.get("description"), local=local)
     if re.search(
         r"<(?:script|style|link|iframe|object|embed|form|input|button|base|meta)\b|\son\w+\s*=|javascript\s*:",
         body,
@@ -803,6 +809,7 @@ def render_collection(data, items, store, prefix):
     index = []
     expected_urls = []
     parent_url = urlparse(data["sourceUrl"])
+    local = data.get("sourceType") == "workbench"
     for n, b in enumerate(items, 1):
         key = prefix + "-" + b["ident"]
         status = b["issue_state"]["title"]
@@ -811,24 +818,26 @@ def render_collection(data, items, store, prefix):
         options.append(
             f'<button type="button" class="bug-option" data-id="{H(key)}" aria-current="{str(n == 1).lower()}" aria-controls="{H(key)}"><span class="bug-option-meta"><span class="bug-id">#{H(b["ident"])}</span>{chips}</span><span class="bug-option-title">{H(b["title"])}</span></button>'
         )
-        url = b.get("url")
-        if not url:
-            raise ValueError("Missing Gitee detail URL")
-        parsed = urlparse(url)
-        if (
-            parsed.scheme != "https"
-            or parsed.hostname != parent_url.hostname
-            or parsed.path != parent_url.path
-            or parsed.username
-            or parsed.password
-            or parse_qs(parsed.query).get("issue") != [b["ident"]]
-        ):
-            raise ValueError(
-                "Gitee detail URL does not match its parent origin/path and work item identifier"
-            )
-        link = f'<a class="bug-id" href="{H(url)}" target="_blank" rel="noopener noreferrer" title="查看 Gitee 原工作项 #{H(b["ident"])}">Gitee ↗</a>'
+        url = b.get("url", "")
+        link = ""
+        if not local:
+            if not url:
+                raise ValueError("Missing Gitee detail URL")
+            parsed = urlparse(url)
+            if (
+                parsed.scheme != "https"
+                or parsed.hostname != parent_url.hostname
+                or parsed.path != parent_url.path
+                or parsed.username
+                or parsed.password
+                or parse_qs(parsed.query).get("issue") != [b["ident"]]
+            ):
+                raise ValueError(
+                    "Gitee detail URL does not match its parent origin/path and work item identifier"
+                )
+            link = f'<a class="bug-id" href="{H(url)}" target="_blank" rel="noopener noreferrer" title="查看 Gitee 原工作项 #{H(b["ident"])}">Gitee ↗</a>'
         hidden = " hidden" if n > 1 else ""
-        body = render_body(b, store)
+        body = render_body(b, store, local=local)
         rendered_urls = list(
             dict.fromkeys(html.unescape(x) for x in re.findall(r'data-source-url="([^"]+)"', body))
         )
@@ -1006,7 +1015,9 @@ def render(args):
         "overviewPanel": overview,
         "bugCount": len(bugs),
         "bugSummary": H(bug_summary(bugs)),
-        "bugSourceCaption": "来源：Gitee · " + date,
+        "bugSourceCaption": (
+            "来源：本地工作台 · " if data.get("sourceType") == "workbench" else "来源：Gitee · "
+        ) + date,
         "priorityOptions": select_options(bug_view["priorities"], "全部优先级"),
         "statusOptions": select_options(bug_view["states"], "全部状态"),
         "bugOptions": bug_view["options"],

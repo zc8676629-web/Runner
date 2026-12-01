@@ -1,4 +1,4 @@
-"""从项目绑定只读采集 Gitee 数据，使用测试报告 Skill 的模板和校验保存报告。"""
+"""从工作台当前项目或已绑定的 Gitee 父项生成并保存测试报告。"""
 
 import json
 from collections import defaultdict
@@ -168,6 +168,8 @@ def optimization_config(config, url):
         return None
     if not isinstance(url, str):
         raise WorkspaceError("待优化项 Gitee 父链接无效")
+    if not config["parentUrl"]:
+        raise WorkspaceError("使用待优化项父链接前，请先绑定 Gitee。")
     candidate = gitee.normalize_config({**config, "parentUrl": url.strip()})
     if (
         gitee.parent_ident(candidate) == gitee.parent_ident(config)
@@ -188,10 +190,58 @@ class ReportBuilder:
         self.lock = Lock()
         self.running = set()
 
+    def config(self, project):
+        """无远端绑定时使用本工作台的项目数据。"""
+        if not self.store.project(project)["config"]:
+            return {"parentUrl": ""}
+        return self.remote.config(project)
+
+    def local_bugs(self, project):
+        """读取当前项目已保存、未放弃的缺陷，保留项目内截图引用。"""
+        parent = self.store.project(project)
+        bugs = []
+        images = {}
+        for row in self.store.bugs(project):
+            draft = row["draft"]
+            if not row["saved"] or row["declined"] or not draft["title"].strip():
+                continue
+            number = row["number"]
+            tokens = list(dict.fromkeys(
+                span["token"] for span in gitee.image_spans(draft["body"])
+                if span["token"].startswith("runner-asset:")
+            ))
+            for token in tokens:
+                path, _ = self.store.asset(project, token.removeprefix("runner-asset:"))
+                images[token] = str(path)
+            bugs.append({
+                "id": row["id"],
+                "ident": f"BUG{number}" if number is not None else row["id"].replace("-", ""),
+                "parent_id": project,
+                "title": draft["title"],
+                "description": draft["body"],
+                "issue_type": {"title": "缺陷", "category": "bug"},
+                "issue_state": {
+                    "title": "已提交" if row["phase"] == "verified"
+                    else "待核对" if row["needs_review"] or row["phase"] else "草稿"
+                },
+                "priority_human": f"P{draft['priority']}" if draft.get("priority") is not None else None,
+                "image_urls": tokens,
+            })
+        return {
+            "sourceType": "workbench",
+            "sourceUrl": "",
+            "parent": {"id": project, "ident": project, "title": parent["name"]},
+            "metadata": {"complete": True},
+            "pagination": {"totalChildren": len(bugs), "listedChildren": len(bugs)},
+            "readAudit": {"methods": []},
+            "bugs": bugs,
+            "imageMap": images,
+        }
+
     def options(self, project, *, prepare=False):
         """表单打开时读取候选范围；仅在明确准备新报告时查询父项日期。"""
         item = documents.current(self.store, project, "reports")
-        config = self.remote.config(project)
+        config = self.config(project)
         old = saved_report(item)
         settings = self.settings(project, config)
         book = project_casebook(self.store, project)
@@ -209,7 +259,7 @@ class ReportBuilder:
             "bugCount": old.get("bugCount"),
             "optimizationCount": old.get("optimizationCount"),
         }
-        if prepare:
+        if prepare and config["parentUrl"]:
             client = self.remote.client_factory(config)
             ident = gitee.parent_ident(config)
             _, parent = client.api("GET", f"/issues/{ident}?qt=ident")
@@ -224,7 +274,7 @@ class ReportBuilder:
 
     def save_settings(self, project, payload):
         """保存报告配置，供之后的生成按钮直接复用。"""
-        config = self.remote.config(project)
+        config = self.config(project)
         optimization = optimization_config(config, payload.get("optimizationParentUrl"))
         context = self.execution_context(project, test_context(payload))
         self.store.save_report_settings(
@@ -280,15 +330,18 @@ class ReportBuilder:
         return documents.digest(json.dumps(items, ensure_ascii=False, sort_keys=True))
 
     def preview(self, project):
-        """通过同一只读采集器刷新缺陷列表，确认前不下载图片。"""
-        config = self.remote.config(project)
+        """按当前来源刷新缺陷列表，确认前不下载远端图片。"""
+        config = self.config(project)
         item = documents.current(self.store, project, "reports")
         old = saved_report(item)
         settings = self.settings(project, config)
-        client = self.remote.client_factory(config)
         try:
-            with TemporaryDirectory(prefix="runner-report-preview-") as folder:
-                data = collect(client, config, Path(folder), None, image_filter=lambda _: False)
+            if config["parentUrl"]:
+                client = self.remote.client_factory(config)
+                with TemporaryDirectory(prefix="runner-report-preview-") as folder:
+                    data = collect(client, config, Path(folder), None, image_filter=lambda _: False)
+            else:
+                data = self.local_bugs(project)
             items = self.preview_items(data)
         except WorkspaceError:
             raise
@@ -296,6 +349,7 @@ class ReportBuilder:
             raise WorkspaceError("读取缺陷列表失败，请检查项目绑定及 Gitee 权限", 502) from error
         return {
             "items": items,
+            "source": "gitee" if config["parentUrl"] else "workbench",
             "preview": self.preview_digest(items),
             "revision": item["revision"],
             "selected": old.get("bugStatuses"),
@@ -317,7 +371,7 @@ class ReportBuilder:
     def _generate(self, project, payload):
         item = documents.current(self.store, project, "reports")
         old = saved_report(item)
-        config = self.remote.config(project)
+        config = self.config(project)
         mode = payload.get("mode")
         if mode == "configured":
             settings = self.settings(project, config)
@@ -341,7 +395,7 @@ class ReportBuilder:
             if not isinstance(payload.get("preview"), str) or not isinstance(
                 payload.get("states"), list
             ):
-                raise WorkspaceError("请先核对 Gitee 缺陷列表并选择状态")
+                raise WorkspaceError("请先核对缺陷列表并选择状态")
         if mode not in ("new", "refresh"):
             raise WorkspaceError("请选择生成新报告或更新已有报告")
         if payload.get("base") != item["revision"]:
@@ -382,7 +436,7 @@ class ReportBuilder:
             ]
             if {row["title"] for row in scoped} == set(context["features"]):
                 groups = scoped
-        client = self.remote.client_factory(config)
+        client = self.remote.client_factory(config) if config["parentUrl"] else None
         try:
             with TemporaryDirectory(prefix="runner-report-") as folder:
                 root = Path(folder)
@@ -399,11 +453,15 @@ class ReportBuilder:
                 def included(row):
                     return selected is None or row["issue_state"]["title"] in selected
 
-                bugs = collect(client, config, root / "bugs", image, image_filter=included)
+                bugs = (
+                    collect(client, config, root / "bugs", image, image_filter=included)
+                    if client is not None
+                    else self.local_bugs(project)
+                )
                 if payload.get("preview"):
                     items = self.preview_items(bugs)
                     if self.preview_digest(items) != payload["preview"]:
-                        raise WorkspaceError("Gitee 缺陷列表有变化，请重新读取后确认", 409)
+                        raise WorkspaceError("缺陷列表有变化，请重新读取后确认", 409)
                     if selected is not None and not selected <= {item["state"] for item in items}:
                         raise WorkspaceError("请选择当前列表中的缺陷状态")
                 data = self._input(root, "bugs", bugs)
@@ -447,7 +505,7 @@ class ReportBuilder:
                         bug_statuses=selected,
                     )
                 )
-                if self.remote.config(project) != config:
+                if self.config(project) != config:
                     raise WorkspaceError("读取期间项目绑定已变化，请重新生成", 409)
                 saved = documents.publish(
                     self.store,
@@ -460,7 +518,7 @@ class ReportBuilder:
             raise
         except (ValueError, KeyError, TypeError, AttributeError, OSError) as error:
             raise WorkspaceError(
-                "报告采集或校验失败。请检查父项权限、工作项正文及图片，平台保留原报告", 502
+                "报告读取或校验失败。请核对缺陷来源、正文和图片，平台保留原报告", 502
             ) from error
         return {
             **saved,

@@ -279,3 +279,58 @@ def test_report_can_generate_and_refresh_without_optimization_parent(tmp_path):
         report = client.get(base).text
         assert "ITEM11" in report and "ITEM21" not in report
         assert "未配置待优化项来源" in report
+
+
+def test_unbound_project_generates_local_report_with_saved_bug_and_image(tmp_path):
+    store = Store(tmp_path / "store")
+    project = store.create_project("本地测试项目", "manual")["id"]
+    other = store.create_project("其他项目", "manual")["id"]
+    for key, title in ((project, "本地已保存定位"), (other, "其他项目的缺陷")):
+        asset = store.save_asset(key, PNG)
+        bug = store.new_bug(key)
+        store.save_bug(key, bug["id"], 0, {
+            "title": title, "body": f"复现正文\n\n![现场](runner-asset:{asset})",
+            "assignee": "", "priority": 2,
+        })
+    store.new_bug(project, title="尚未保存的草稿")
+    app = create_app(
+        store, tmp_path, roots=[],
+        client_factory=lambda _: pytest.fail("Local reports must not call Gitee"),
+    )
+    location = f"/api/projects/{project}"
+    origin = {"Origin": "http://127.0.0.1"}
+    with TestClient(app, base_url=origin["Origin"]) as client:
+        options = client.get(location + "/report/options?prepare=true")
+        assert options.status_code == 200 and options.json()["bugParentUrl"] == ""
+        settings = client.put(location + "/report/settings", headers=origin, json={
+            "context": {
+                "confirmed": True,
+                "features": ["示例表单"],
+                "period": {
+                    "start": "2000-01-01T09:00:00Z",
+                    "end": "2000-01-01T10:00:00Z",
+                },
+                "execution": {"passed": 1, "failed": 0},
+            },
+        })
+        assert settings.status_code == 200, settings.text
+        preview = client.get(location + "/report/preview").json()
+        assert preview["source"] == "workbench"
+        assert preview["configured"] and preview["items"] == [
+            {"id": "BUG1", "title": "本地已保存定位", "state": "草稿"}
+        ]
+        generation = {
+            "mode": "configured", "base": preview["revision"], "timezone": "UTC",
+            "preview": preview["preview"], "states": ["草稿"],
+        }
+        generated = client.post(location + "/report/generate", headers=origin, json=generation)
+        assert generated.status_code == 200, generated.text
+        assert generated.json()["bugCount"] == 1
+        report = client.get(location + "/documents/reports/export").text
+        assert "来源：本地工作台" in report and "本地已保存定位" in report
+        assert 'src="data:image/png;base64,' in report
+        assert "其他项目的缺陷" not in report and "尚未保存的草稿" not in report
+        assert "https://e.gitee.com" not in report
+        generation["base"] = generated.json()["revision"]
+        updated = client.post(location + "/report/generate", headers=origin, json=generation)
+        assert updated.status_code == 200, updated.text

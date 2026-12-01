@@ -25,6 +25,12 @@ python3 runner.py workbench serve
 
 工作台默认监听 `127.0.0.1:8766`，首次启动时项目列表为空。可选运行 `python3 runner.py workbench mcp-setup` 安装工作台 MCP 依赖，再用 `python3 runner.py workbench mcp` 从标准输入输出接入。运行 `python3 runner.py dashboard` 可查看独立队列看板，两个 Web 服务默认只绑定本机。
 
+## 在工作台运行测试
+
+在「测试用例」导入或编辑自己的用例。将已编译的路线通过 `workbench test-set-add` 加入项目测试集后，可绑定最多三个浏览器标签。点击「入队」后，路线在空闲标签上自动执行。「测试报告」可直接用本地用例和缺陷生成报告，绑定 Gitee 后可使用该项目的远端缺陷数据。
+
+新用户可跟着 [工作台示例](examples/README.md#从工作台体验三标签执行和报告) 走通三标签、入队和报告。
+
 ## 运行本地浏览器示例
 
 按照 [本地表单示例](examples/README.md) 执行编译好的路线。也可运行 `python3 runner.py verify-browser --full-worker --output local/browser-verification`，在独立的无界面 Chrome 中验证后台服务和原生浏览器操作。需要连接自己的 Chrome 时，先检查 `python3 runner.py browser status`，再按 [浏览器与扩展说明](execution-runtime/ARCHITECTURE.md) 绑定明确目标。

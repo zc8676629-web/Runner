@@ -576,7 +576,7 @@ export async function runBrowserWorker() {
   if (!playwrightModule) throw new Error('existing_playwright_module_required');
   const browserEngine = process.env.RUNNER_BROWSER_ENGINE || 'chrome';
   const useWebKit = browserEngine === 'webkit';
-  const endpoint = useWebKit ? null : process.env.RUNNER_CDP || 'ws://127.0.0.1:9222/devtools/browser';
+  const endpoint = useWebKit ? null : process.env.RUNNER_CDP || 'http://127.0.0.1:9222';
   let webkit = null;
   let webkitStarting = null;
   const port = Number(process.env.RUNNER_PORT || 58617);

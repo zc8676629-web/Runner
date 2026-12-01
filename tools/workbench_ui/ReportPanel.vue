@@ -31,6 +31,7 @@ type Options = {
 };
 type Preview = {
   items: { id: string; title: string; state: string }[];
+  source: 'gitee' | 'workbench';
   preview: string;
   revision: string;
   selected?: string[] | null;
@@ -336,7 +337,7 @@ async function copySummary() {
           <span aria-hidden="true">×</span>
         </button>
       </div>
-      <p v-if="previewLoading" role="status">正在读取 Gitee 最新缺陷…</p>
+      <p v-if="previewLoading" role="status">正在读取当前项目缺陷…</p>
       <p v-if="busy" role="status">正在生成并保存报告…</p>
       <p v-if="previewError" role="alert">{{ previewError }}</p>
       <button
@@ -348,6 +349,7 @@ async function copySummary() {
         重新读取
       </button>
       <template v-if="preview && !previewLoading">
+        <p class="quiet">{{ preview.source === 'gitee' ? '来源为 Gitee' : '来源为本地工作台' }}</p>
         <div
           v-if="states.length"
           class="report-statuses"
@@ -419,12 +421,13 @@ async function copySummary() {
       <p v-if="formError" role="alert">{{ formError }}</p>
       <form v-if="options" class="report-form" @submit.prevent="saveSettings">
         <div class="field">
-          <strong>Bug 父项</strong>
-          <a :href="options.bugParentUrl" target="_blank" rel="noopener noreferrer">
+          <strong>缺陷来源</strong>
+          <a v-if="options.bugParentUrl" :href="options.bugParentUrl" target="_blank" rel="noopener noreferrer">
             {{ options.bugParentUrl }}
           </a>
+          <span v-else>本地工作台</span>
         </div>
-        <label class="field"
+        <label v-if="options.bugParentUrl" class="field"
           >待优化项 Gitee 父链接（选填）
           <input v-model.trim="optimization" type="url" maxlength="500" />
         </label>

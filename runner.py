@@ -88,7 +88,7 @@ def configure(argv):
     parser.add_argument("--key-file", type=Path)
     parser.add_argument("--playwright-module", type=Path)
     parser.add_argument(
-        "--cdp", default=previous.get("cdp", "ws://127.0.0.1:9222/devtools/browser")
+        "--cdp", default=previous.get("cdp", "http://127.0.0.1:9222")
     )
     parser.add_argument(
         "--environment",
