@@ -1,49 +1,54 @@
-# Runner
+# Runner 浏览器自动化测试工作台
 
-Runner 是一个本地浏览器测试框架。把页面操作定义为 Action 后，可以将 Action 编译成固定版本的测试路线，交给后台浏览器服务执行。测试工作台用于管理项目、用例、批次和缺陷草稿，独立看板用于查看队列进度。
+Runner 把测试用例管理、浏览器执行、缺陷记录和测试报告放在同一个本地工作台。把要测试的固定步骤准备成路线，点「入队」后，Runner 会用空闲的 Chrome 标签页执行，并把进度和结果写回工作台。
 
-## 快速开始
+## 主要功能
 
-准备 Python 3.12 或以上、Node.js 20.19 或以上的受支持版本和 [uv](https://docs.astral.sh/uv/)。在仓库根目录运行：
+| 功能 | 可以做什么 |
+| --- | --- |
+| 管理测试项目和用例 | 按项目编辑用例、记录通过或未通过、填写备注，并按执行批次回填已核对的结果。 |
+| 绑定三个标签页 | 一个 Chrome 连接最多绑定三个标签页。空闲标签会领取待执行路线，每条任务分别记录进度、派发状态和结果。 |
+| 入队后自动执行 | 在「测试集」点「入队」，有空闲标签时自动执行。也可以在「测试执行」查看路线、手动启动指定任务或打开「自动接续」。 |
+| 留存执行现场 | 支持点击、填写、等待、上传、下载和截图。可以回看步骤结果、已保存的截图和首次失败现场，并核对断点后继续执行。 |
+| 管理 Bug | 按项目保存缺陷草稿和现场截图。配置 Gitee 后，可在工作台回查对应工作项。 |
+| 生成测试报告 | 保存测试范围、周期和统计来源后，点「生成测试报告」并确认，即可查看或导出 HTML。未绑定 Gitee 时使用当前项目的本地缺陷和截图，绑定后可读取远端缺陷和待优化项。 |
+
+工作台适合查看和管理项目。独立看板适合集中查看队列进度。命令行和可选的 MCP 接口可供脚本或智能体调用同一套工作台功能。
+
+## 安装并启动
+
+需要 Python 3.12 或更新版本、受支持的 Node.js（20.19 或更新版本）、[uv](https://docs.astral.sh/uv/) 和 Chrome。在仓库根目录运行以下命令。
 
 ```sh
-python3 runner.py setup --check
 python3 runner.py setup --apply
 python3 runner.py configure
-python3 runner.py actions products
-python3 runner.py actions prepare --spec examples/route.json
-```
-
-最后一条命令离线编译两步示例。示例只使用本机的静态 HTML 表单。模型凭据仅用于需要模型判断的路线，示例编译和固定浏览器操作可以直接运行。
-
-## 启动工作台和看板
-
-```sh
 python3 runner.py workbench setup
 python3 runner.py workbench serve
 ```
 
-工作台默认监听 `127.0.0.1:8766`，首次启动时项目列表为空。可选运行 `python3 runner.py workbench mcp-setup` 安装工作台 MCP 依赖，再用 `python3 runner.py workbench mcp` 从标准输入输出接入。运行 `python3 runner.py dashboard` 可查看独立队列看板，两个 Web 服务默认只绑定本机。
+打开终端给出的地址，默认是 `http://127.0.0.1:8766`。首次启动时，工作台的项目列表为空。
 
-## 在工作台运行测试
+## 跑一遍工作台示例
 
-在「测试用例」导入或编辑自己的用例。将已编译的路线通过 `workbench test-set-add` 加入项目测试集后，可绑定最多三个浏览器标签。点击「入队」后，路线在空闲标签上自动执行。「测试报告」可直接用本地用例和缺陷生成报告，绑定 Gitee 后可使用该项目的远端缺陷数据。
+示例用一个本地表单和三条合成测试路线。启动后可以试用三标签、入队后自动执行和测试报告。固定步骤可以直接运行，模型凭据只在需要模型判断的路线中使用。
 
-新用户可跟着 [工作台示例](examples/README.md#从工作台体验三标签执行和报告) 走通三标签、入队和报告。
+1. 运行 `python3 examples/prepare_workbench.py`，创建示例项目和三条待入队路线。
+2. 启动本地表单，在启用了远程调试的 Chrome 中打开三个示例标签。具体命令见 [工作台示例](examples/README.md#从工作台体验三标签执行和报告)。
+3. 打开「测试执行」，选择并绑定三个标签。切到「测试集」，点击「入队」，然后回到「测试执行」查看进度。
+4. 打开「测试报告」，填写报告配置，再点击「生成测试报告」。生成后可下载 HTML。
 
-## 运行本地浏览器示例
+## 接入自己的测试站点
 
-按照 [本地表单示例](examples/README.md) 执行编译好的路线。也可运行 `python3 runner.py verify-browser --full-worker --output local/browser-verification`，在独立的无界面 Chrome 中验证后台服务和原生浏览器操作。需要连接自己的 Chrome 时，先检查 `python3 runner.py browser status`，再按 [浏览器与扩展说明](execution-runtime/ARCHITECTURE.md) 绑定明确目标。
+Runner 把一项可复用的操作称为 **Action**，例如打开页面、填写一个字段或核对结果。接入站点时，先登记站点地址、控件定位和完成条件，再把 Action 组合成路线。每次执行使用冻结的路线版本，便于回看本次实际跑了哪些步骤。操作说明见 [站点接入](execution-runtime/ARCHITECTURE.md#接入自己的产品) 和 [Action 编写规范](execution-runtime/ACTION-STANDARD.md)。
 
-## 源码入口
+项目、用例、运行记录、截图、报告和本机凭据保存在本地目录，仓库默认忽略这些数据。随仓库提供的示例使用合成内容。
 
-| 目录 | 用途 |
+## 文档与源码
+
+| 入口 | 内容 |
 | --- | --- |
-| [execution-runtime](execution-runtime/ARCHITECTURE.md) | 公共执行引擎、浏览器 worker、计划冻结、队列、等待、恢复和证据 |
-| [Action 定义](execution-runtime/ACTION-STANDARD.md) | 适配器、Action 注册和计划编译 |
-| [tools/workbench](tools/workbench) 和 [tools/workbench_ui](tools/workbench_ui) | FastAPI 服务、SQLite 工作台、可选 MCP，以及 Vue 前端 |
-| [tools/dashboard_ui](tools/dashboard_ui) | 独立执行看板 |
-| [skills](skills) | 接入和执行的 Agent 指南 |
-| [vendor/jev-ultrafast](vendor/jev-ultrafast) | 可选模型和判断客户端 |
-
-本机配置、冻结副本、运行记录和工作台数据进入 Git 忽略的目录。提交前运行 `python3 tools/check_repository.py --staged`，回归命令见 [维护与验证](execution-runtime/ARCHITECTURE.md#维护与验证)。
+| [浏览器连接](execution-runtime/ARCHITECTURE.md#浏览器连接) | 配置和绑定 Chrome，查看独立 WebKit 入口。 |
+| [执行引擎与浏览器服务](execution-runtime/ARCHITECTURE.md) | 计划编译、队列调度、执行、恢复和证据。 |
+| [测试工作台后端](tools/workbench) · [前端](tools/workbench_ui) | 本地数据、测试集、缺陷和报告，以及 MCP 服务。 |
+| [运行看板](tools/dashboard_ui) | 使用 `python3 runner.py dashboard` 启动独立看板。 |
+| [维护与验证](execution-runtime/ARCHITECTURE.md#维护与验证) | 构建检查、离线回归和提交前核验。 |
