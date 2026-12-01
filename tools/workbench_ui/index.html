@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Runner 测试工作台</title>
+    <link rel="icon" type="image/png" href="./runner-logo.png?no-inline" />
+    <script type="module" src="/main.ts"></script>
+  </head>
+  <body class="runner-workspace">
+    <header class="masthead">
+      <div class="shell masthead-inner">
+        <div class="brand"><img class="brand-mark" src="./runner-logo.png?no-inline" alt="" /> Runner</div>
+        <div id="workspace-navbar"></div>
+        <div class="masthead-right">
+          <div id="workspace-project-picker"></div>
+          <div class="connection loading" id="connection" role="status">正在读取</div>
+        </div>
+      </div>
+    </header>
+    <div id="workbench"></div>
+    <main class="shell" id="monitor" data-slide-page="tests">
+      <header class="page-head">
+        <div>
+          <h1>测试执行</h1>
+          <p id="scope">正在读取测试记录</p>
+        </div>
+        <div class="execution-toolbar">
+          <div class="execution-batch">
+            <label for="queue">查看批次</label>
+            <select id="queue">
+              <option value="">跟随当前执行</option>
+            </select>
+          </div>
+          <div id="execution-launch"></div>
+          <button type="button" class="button" id="refresh">立即刷新</button>
+        </div>
+      </header>
+      <section class="metrics" id="metrics" aria-label="按任务状态筛选"></section>
+      <section id="execution-brief" class="execution-brief" aria-label="批次执行概况"></section>
+      <div id="dispatch-board"></div>
+      <div class="workspace">
+        <section class="task-board" aria-labelledby="task-heading">
+          <div class="section-head">
+            <h2 id="task-heading">任务明细</h2>
+            <span id="row-count" class="quiet"></span>
+          </div>
+          <div class="filters">
+            <label
+              >产品
+              <select id="project">
+                <option value="">全部产品</option>
+              </select></label
+            >
+            <label class="search"
+              >查找 <input id="search" type="search" placeholder="任务、步骤或批次"
+            /></label>
+          </div>
+          <div class="columns" aria-hidden="true">
+            <span>测试任务</span><span>状态</span><span>做到哪一步</span><span>进度</span
+            ><span>结果</span>
+          </div>
+          <div id="rows" class="rows"></div>
+          <div class="more">
+            <button class="button" id="more" type="button" hidden>显示更多</button>
+          </div>
+        </section>
+        <aside class="detail" id="detail" aria-labelledby="detail-heading">
+          <div class="section-head"><h2 id="detail-heading">任务详情</h2></div>
+          <div id="detail-body" class="detail-body">
+            <p class="empty">点一条测试任务查看详情。</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

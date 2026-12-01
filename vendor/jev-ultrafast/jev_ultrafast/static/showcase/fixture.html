@@ -1,0 +1,362 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>栖居 · 精选住宿</title><style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px system-ui,
+          sans-serif;
+        color: #343e38;
+        background: #fcfcf8;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        height: 74px;
+        border-bottom: 1px solid #dce2d8;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 52px;
+      }
+      .logo {
+        font-family: Georgia, serif;
+        font-size: 30px;
+        letter-spacing: -1px;
+        color: #2e5344;
+      }
+      nav {
+        display: flex;
+        gap: 28px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      a,
+      select,
+      input[type="checkbox"] {
+        cursor: pointer;
+      }
+      button {
+        background: white;
+        border: 1px solid #d6ddcf;
+        border-radius: 6px;
+        padding: 10px 16px;
+        color: #38503e;
+      }
+      button:hover {
+        background: #edf2e8;
+      }
+      main {
+        padding: 42px 52px;
+      }
+      h1 {
+        font:
+          42px Georgia,
+          serif;
+        margin: 0 0 10px;
+        letter-spacing: -1px;
+      }
+      h2 {
+        font:
+          22px Georgia,
+          serif;
+        margin: 0;
+      }
+      p {
+        line-height: 1.6;
+        color: #87917e;
+        margin: 8px 0 24px;
+      }
+      .topline {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+      }
+      .edition {
+        font:
+          11px ui-monospace,
+          monospace;
+        letter-spacing: 2px;
+        color: #96a18b;
+        margin-bottom: 22px;
+      }
+      .search {
+        display: flex;
+        gap: 12px;
+        margin-top: 22px;
+      }
+      input[type="search"] {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid #d6ddcf;
+        border-radius: 6px;
+        padding: 13px 16px;
+        background: white;
+        color: #344c3c;
+      }
+      .search button {
+        background: #365b45;
+        color: white;
+        padding: 10px 32px;
+        border-color: #365b45;
+      }
+      .filters {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        margin: 25px 0;
+        font-size: 13px;
+      }
+      .filters select {
+        margin-left: 8px;
+        padding: 8px 12px;
+        border: 1px solid #d6ddcf;
+        border-radius: 5px;
+        background: white;
+        color: #446047;
+      }
+      input[type="checkbox"] {
+        accent-color: #42684b;
+      }
+      .filters label {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+      }
+      .filters .count {
+        margin-left: auto;
+        color: #94a089;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 23px;
+      }
+      .card {
+        border: 1px solid #e1e6d9;
+        border-radius: 9px;
+        overflow: hidden;
+        background: white;
+      }
+      .photo {
+        height: 184px;
+        position: relative;
+        overflow: hidden;
+        background: #e4e6da;
+      }
+      .photo:before {
+        content: "";
+        position: absolute;
+        left: 20%;
+        top: 26px;
+        width: 60%;
+        height: 170px;
+        background: #ddcdb5;
+        box-shadow: 12px 5px 0 #a5a78c;
+      }
+      .photo:after {
+        content: "";
+        position: absolute;
+        left: 32%;
+        top: 63px;
+        width: 30px;
+        height: 68px;
+        border-radius: 18px 18px 0 0;
+        background: #788877;
+        box-shadow:
+          66px 0 #788877,
+          0 95px #788877,
+          66px 95px #788877;
+      }
+      .photo .tree {
+        position: absolute;
+        z-index: 1;
+        bottom: -20px;
+        right: 10px;
+        width: 80px;
+        height: 140px;
+        border-radius: 65% 55% 45% 40%;
+        background: #6d8963;
+        transform: rotate(-10deg);
+      }
+      .photo .sun {
+        position: absolute;
+        left: 20px;
+        top: 22px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #f5d9a6;
+      }
+      .card:nth-child(2) .photo {
+        background: #dce6e3;
+      }
+      .card:nth-child(2) .photo:before {
+        background: #e3c6aa;
+      }
+      .card:nth-child(3) .photo {
+        background: #e7e0d5;
+      }
+      .card:nth-child(3) .photo:before {
+        background: #bdc6af;
+      }
+      .card-body {
+        padding: 18px;
+      }
+      .location {
+        font:
+          10px ui-monospace,
+          monospace;
+        letter-spacing: 1px;
+        color: #94a18a;
+        margin-bottom: 8px;
+      }
+      .meta {
+        font-size: 12px;
+        margin: 10px 0 18px;
+        color: #8d987f;
+      }
+      .card-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .price {
+        font-size: 16px;
+        color: #425742;
+      }
+      .price span {
+        font-size: 11px;
+        color: #8d987f;
+      }
+      .card-bottom button {
+        font-size: 12px;
+        padding: 8px 13px;
+      }
+      .empty {
+        padding: 45px;
+        text-align: center;
+        border: 1px dashed #cbd6c2;
+      }
+      .detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+        margin-top: 20px;
+      }
+      .detail .photo {
+        height: 370px;
+        border-radius: 12px;
+      }
+      .detail .photo:before {
+        width: 65%;
+        height: 350px;
+        top: 40px;
+      }
+      .detail .photo:after {
+        top: 100px;
+        left: 30%;
+        width: 50px;
+        height: 95px;
+        box-shadow:
+          105px 0 #788877,
+          0 130px #788877,
+          105px 130px #788877;
+      }
+      .detail-copy {
+        padding-top: 28px;
+      }
+      .success {
+        padding: 12px 16px;
+        background: #edf3e5;
+        color: #628250;
+        border-radius: 6px;
+        font-size: 13px;
+        margin-top: 24px;
+      }
+      .articles {
+        display: grid;
+        gap: 18px;
+      }
+      .article {
+        padding: 23px;
+        border: 1px solid #dce3d4;
+        border-radius: 7px;
+        background: white;
+      }
+      .article a {
+        display: block;
+        font:
+          23px Georgia,
+          serif;
+        color: #304c36;
+      }
+      .article p {
+        margin: 10px 0 0;
+      }
+      .article-tag {
+        font:
+          10px ui-monospace,
+          monospace;
+        letter-spacing: 1px;
+        color: #9aa58d;
+        margin-bottom: 10px;
+      }
+      .article-content {
+        max-width: 690px;
+      }
+      .article-content p {
+        color: #5a6752;
+        font-size: 17px;
+      }
+      .back {
+        font-size: 13px;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+      .fixture-note {
+        font-size: 10px;
+        color: #a4ad9b;
+        margin-top: 24px;
+      }
+      footer {
+        font-size: 11px;
+        color: #a5ae9b;
+        padding-top: 28px;
+        border-top: 1px solid #e1e6d9;
+        margin-top: 32px;
+      }
+
+ html,body{overflow-x:clip} body{font-family:"PingFang SC","Microsoft YaHei",sans-serif} h1,h2,.article a{font-family:inherit;font-style:normal} .logo{font-family:inherit;font-size:24px;font-weight:600} button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #176743;outline-offset:3px} .edition,.article-tag,.location{letter-spacing:0} button:disabled{opacity:.4} .filters{flex-wrap:wrap} .card-bottom{gap:8px} button{white-space:nowrap} @media(max-width:900px){header{padding:16px 24px;height:auto;gap:12px;flex-wrap:wrap}.edition{margin:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:24px}.detail{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}} @media(max-width:540px){header,main{padding:16px}header nav{gap:16px}.grid{grid-template-columns:minmax(0,1fr)}.topline{display:block}.topline .edition:last-child{display:none}.filters{gap:12px}.filters .count{margin-left:0}.search{flex-wrap:wrap}.search button{padding:10px 16px}h1{font-size:26px}.detail .photo{height:180px}}
+/* Readable Chinese text, preserving the original demo layout. */
+body{font-size:16px;color:#29372e}p{color:#465446;font-size:16px}.edition,.location,.meta,.fixture-note,footer{color:#52634f;font-size:13px}.logo{color:#244d36}.filters{font-size:15px}.filters .count{color:#465446}.card h2{font-size:23px;font-weight:600}.card-bottom button{font-size:14px}.price span{font-size:13px;color:#52634f}.success{color:#345a2a;font-size:15px}.room-info{color:#394b39;font-size:15px}.article-tag{color:#52634f;font-size:13px}.card-body{padding:20px}.photo{height:156px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><header><a href="#" class="logo" id="home">栖居</a><nav><a href="#" id="stays">寻找住宿</a><a href="#reading" id="reading">阅读室</a></nav><span class="edition">用心挑选，每一处停留</span></header><main id="content"></main><script>
+const root=document.getElementById('content'),escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let query='',category='全部',free=false,searched=false,view='list',selected=null,articleId=null,sequence=0;
+const places=[{"id": "flower", "name": "花庭旅舍", "city": "里斯本", "category": "设计型", "free": true, "price": 145, "description": "安静的庭院、温暖的陶土色与充足的午后阳光。", "room": "庭院双床房", "rooms": 8}, {"id": "glass", "name": "玻璃花房酒店", "city": "哥本哈根", "category": "设计型", "free": true, "price": 210, "description": "位于城市绿意角落的明亮住处，安静通透。", "room": "城市景观大床房", "rooms": 12}, {"id": "mountain", "name": "山岚旅居", "city": "里斯本", "category": "自然型", "free": false, "price": 120, "description": "山坡上的清幽住所，适合悠闲清晨与林间漫步。", "room": "山景木屋", "rooms": 6}, {"id": "harbor", "name": "港湾拾光酒店", "city": "里斯本", "category": "海滨型", "free": true, "price": 168, "description": "临近海港的明亮客房，可以步行前往海边。", "room": "海景双人房", "rooms": 9}, {"id": "bridge", "name": "桥畔设计酒店", "city": "里斯本", "category": "设计型", "free": false, "price": 132, "description": "旧街区里的独立设计酒店，窗外可见石桥。", "room": "街景大床房", "rooms": 10}, {"id": "garden", "name": "青庭花园酒店", "city": "哥本哈根", "category": "自然型", "free": true, "price": 186, "description": "绿意环绕的小型花园酒店，适合安静休息。", "room": "花园露台房", "rooms": 7}, {"id": "lake", "name": "湖畔云舍", "city": "杭州", "category": "自然型", "free": true, "price": 98, "description": "湖边的安静住所，清晨可以沿岸散步。", "room": "湖景双床房", "rooms": 16}, {"id": "lane", "name": "梧桐里酒店", "city": "上海", "category": "设计型", "free": true, "price": 136, "description": "梧桐街巷中的城市设计酒店，交通便捷。", "room": "梧桐景观大床房", "rooms": 20}, {"id": "bamboo", "name": "竹影小院", "city": "成都", "category": "自然型", "free": false, "price": 78, "description": "有竹林与茶桌的小院，适合慢节奏旅行。", "room": "竹林庭院房", "rooms": 5}, {"id": "coast", "name": "听潮海岸酒店", "city": "厦门", "category": "海滨型", "free": true, "price": 115, "description": "靠近沙滩的舒适酒店，可步行前往海边。", "room": "海景阳台房", "rooms": 14}, {"id": "courtyard", "name": "四时庭院酒店", "city": "北京", "category": "设计型", "free": true, "price": 142, "description": "把传统庭院与现代设计结合的城市住所。", "room": "庭院家庭房", "rooms": 11}, {"id": "white", "name": "白帆旅舍", "city": "哥本哈根", "category": "海滨型", "free": false, "price": 155, "description": "临近水岸的独立旅舍，房间明亮简洁。", "room": "水岸标准房", "rooms": 9}];
+if(new URLSearchParams(location.search).get('seed')==='reverse')places.reverse();
+window.demoState=()=>({view,query,category,free,searched,selected:selected?{...selected}:null,article:articleId});
+function emit(action){if(parent!==window)parent.postMessage({type:'jev-fixture',page_key:location.search,action,sequence:++sequence,state:demoState()},location.origin)}
+function art(){return '<div class="photo" aria-hidden="true"><span class="sun"></span><span class="tree"></span></div>'}
+function travel(){view='list';selected=null;articleId=null;document.title='栖居 · 精选住宿';root.innerHTML=`<div class="topline"><div><div class="edition">慢下来，好好住</div><h1>寻找一处喜欢的住宿</h1><p>小而用心的居所，让旅途更自在。</p></div><div class="edition">精选，而非拥挤</div></div><form class="search" id="search"><input type="search" id="destination" name="destination" aria-label="目的地" placeholder="想去哪个城市？" autocomplete="off"><button type="submit">搜索住宿</button></form><div class="filters"><label>住宿类型<select id="category" aria-label="住宿类型"><option value="全部">全部住宿</option><option value="设计型">设计型</option><option value="自然型">自然型</option><option value="海滨型">海滨型</option></select></label><label><input type="checkbox" id="free">免费取消</label><span class="count" id="count"></span><span id="search-status" class="fixture-note" role="status"></span></div><div class="grid" id="results"></div><footer>本地演示酒店 · 支持搜索、筛选与查看详情，不产生真实订单或付款</footer>`;
+const field=document.getElementById('destination');field.value=query;
+const searchStatus=()=>{document.getElementById('search-status').textContent=!searched||field.value!==query
+ ? (field.value?'目的地未应用':'尚未搜索')
+ : '搜索已应用'};
+field.oninput=searchStatus;searchStatus();field.onchange=()=>emit('填写目的地：'+field.value);document.getElementById('category').value=category;document.getElementById('free').checked=free;
+document.getElementById('search').onsubmit=e=>{e.preventDefault();query=field.value;searched=true;searchStatus();results();emit('搜索住宿')};document.getElementById('category').onchange=e=>{category=e.target.value;results();emit('选择类型：'+category)};document.getElementById('free').onchange=e=>{free=e.target.checked;results();emit((free?'勾选':'取消')+'免费取消')};results()}
+function results(){const rows=places.filter(p=>(!searched||p.city.includes(query.trim()))&&(category==='全部'||p.category===category)&&(!free||p.free));document.getElementById('count').textContent=rows.length+' 处住宿'+(searched?' · '+query:'');const box=document.getElementById('results');box.innerHTML=rows.length?rows.map(p=>`<article class="card">${art()}<div class="card-body"><div class="location">${p.city} · ${p.category}</div><h2>${p.name}</h2><div class="meta">${p.free?'免费取消':'不可退款'} · ${p.room} · 剩余 ${p.rooms} 间</div><div class="card-bottom"><div class="price">${p.price} 欧元 <span>/ 晚</span></div><button type="button" data-place="${p.id}" aria-label="查看${p.name}">查看住宿 →</button></div></div></article>`).join(''):'<div class="empty">暂无符合条件的住宿，请尝试其他城市或筛选条件。</div>';box.querySelectorAll('button').forEach(b=>b.onclick=()=>{detail(places.find(p=>p.id===b.dataset.place));emit('查看'+selected.name)})}
+function detail(p){view='detail';selected=p;location.hash=p.id;document.title=p.name+' · 栖居';root.innerHTML=`<button type="button" class="back" id="back">← 返回住宿列表</button><div class="detail">${art()}<div class="detail-copy"><div class="edition">${p.city} · ${p.category}</div><h1>${p.name}</h1><p>${p.description}</p><p class="room-info">${p.room} · 可用 ${p.rooms} 间 · 2 位住客</p><div class="price">${p.price} 欧元 <span>/ 晚 · 2 位住客</span></div><div class="success">${p.free?'已含免费取消':'此住宿不可退款'}</div><p class="fixture-note">当前筛选：${category} · 免费取消${free?'已勾选':'未勾选'} · 目的地${escape(query)||'不限'}</p></div></div><footer>本地演示酒店，尚未进行预订</footer>`;document.getElementById('back').onclick=()=>{location.hash='';travel();emit('返回住宿列表')}}
+const articles=[{id:'choices',title:'用有限选项控制浏览器',tag:'浏览器控制 · 6 分钟',description:'把当前页面的可执行动作整理为候选，再选择并执行。',body:'先观察页面结构，列出真实可用的操作。由判断模型选择动作与目标，程序执行后再观察。链接、按钮、复选框和下拉项构成有限候选；文字输入由独立辅助模型准备。'},{id:'latency',title:'浏览器操作的时间花在哪里',tag:'执行效率 · 4 分钟',description:'分别观察模型判断、文字生成、页面加载与操作时间。',body:'完整记录一次执行中的各段耗时，观察页面就绪到下一步操作之间的额外等待。'},{id:'uncertainty',title:'如何核对实际执行结果',tag:'结果检查 · 5 分钟',description:'把选择结果与页面的实际变化放在一起检查。',body:'操作后重新读取页面，核对目标、字段值与选中状态，并保留实际结果。'}];
+function research(){view='reading';selected=null;articleId=null;document.title='栖居 · 阅读室';root.innerHTML='<div class="edition">有关观察与行动的笔记</div><h1>打开一个想法</h1><p>关于软件如何观察页面、选择动作与核对结果。</p><div class="articles">'+articles.map(a=>`<article class="article"><div class="article-tag">${a.tag}</div><a href="#${a.id}" data-article="${a.id}">${a.title}</a><p>${a.description}</p></article>`).join('')+'</div><footer>本地阅读示例 · 三篇演示文章</footer>';root.querySelectorAll('[data-article]').forEach(a=>a.onclick=e=>{e.preventDefault();article(a.dataset.article);emit('打开文章：'+articles.find(x=>x.id===articleId).title)})}
+function article(id){const a=articles.find(x=>x.id===id);view='article';articleId=id;location.hash=id;document.title=a.title+' · 栖居';root.innerHTML=`<button type="button" class="back" id="back">← 返回阅读室</button><div class="article-content"><div class="edition">${a.tag}</div><h1>${a.title}</h1><p>${a.description}</p><p>${a.body}</p></div><footer>文章结束 · 本地演示内容</footer>`;document.getElementById('back').onclick=()=>{research();emit('返回阅读室')}}
+document.getElementById('home').onclick=e=>{e.preventDefault();travel();emit('进入首页')};document.getElementById('stays').onclick=e=>{e.preventDefault();travel();emit('进入住宿列表')};document.getElementById('reading').onclick=e=>{e.preventDefault();research();emit('进入阅读室')};new URLSearchParams(location.search).get('scenario')==='research'?research():travel();emit('ready');
+</script></body></html>

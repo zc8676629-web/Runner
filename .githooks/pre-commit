@@ -1,0 +1,3 @@
+#!/bin/sh
+# 只检查待提交内容，不连接浏览器、不读取本机凭据、不执行远端写入。
+exec python3 tools/check_repository.py --staged

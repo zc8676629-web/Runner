@@ -1,0 +1,15 @@
+[project]
+name = "runner-workbench"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.121.3",
+  "uvicorn==0.38.0",
+  "pillow==12.2.0",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp==2.1.1"]
+
+[tool.uv]
+package = false

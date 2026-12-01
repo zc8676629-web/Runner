@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "theme": "liquid-glass",
+  "displayName": "测试报告生成",
+  "assets": {
+    "report.html": "52f867e67898132b9d05504ff86f9dcf63e7128448416d11cedee59bdc0670b8",
+    "overview.html": "97d724a8a316ce544817ea1f1b33b4f743c3ca3046a7f943c763b81cfa6da6d3",
+    "optimizations.html": "2627b92e5b436e83c04627a21346122d0ab7e0c2a02fda207cdf017d70f096d1",
+    "report-ui.js": "397e3c76166de23604fb4d148626fd15d5bcdf4a97acf4105eab168fd9809451"
+  }
+}

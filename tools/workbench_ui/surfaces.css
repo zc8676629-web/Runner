@@ -1,0 +1,562 @@
+/* Hallmark · Workbench · 黑蓝玻璃 · 内容分组、卡片与状态 · P5 H5 E5 S5 R4 V4 */
+:root {
+  --panel-shell: rgb(10 20 36 / 77%);
+  --panel-crown: rgb(69 113 175 / 16%);
+  --card-fill: rgb(14 27 47 / 84%);
+  --card-face: rgb(91 138 201 / 14%);
+  --card-line: rgb(149 192 249 / 21%);
+  --card-hover: rgb(118 177 253 / 31%);
+  --card-selected: rgb(88 163 255 / 54%);
+  --card-selected-fill: rgb(29 56 96 / 91%);
+  --card-shadow: 0 4px 14px var(--liquid-depth), var(--liquid-highlight);
+  --card-surface: linear-gradient(155deg, var(--card-face), transparent 60%), var(--card-fill);
+  --card-selection:
+    linear-gradient(145deg, var(--card-hover), transparent 62%), var(--card-selected-fill);
+  --card-panel: linear-gradient(155deg, var(--panel-crown), transparent 48%), var(--panel-shell);
+}
+
+/* 大面板承接布局，较亮的卡面用于有独立内容或可操作的条目。 */
+:is(.bench-sheet, .task-board, .detail, .bug-toc, .bug-records, .dispatch-board, .execution-brief) {
+  border-color: var(--card-line);
+  background: var(--card-panel);
+  box-shadow: var(--card-shadow);
+}
+:is(.metric, .task, .task-flow, .brief-task, .browser-choice) {
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--card-surface);
+  box-shadow: var(--liquid-highlight);
+}
+:is(.metric[aria-pressed='true'], .task[aria-current='true'], .browser-choice:has(input:checked)) {
+  border-color: var(--card-selected);
+  background: var(--card-selection);
+  box-shadow: var(--card-shadow);
+}
+@media (hover: hover) {
+  :is(.task:not([aria-current='true']), .metric:not([aria-pressed='true']), .browser-choice):hover {
+    border-color: var(--card-hover);
+    background-color: var(--liquid-control);
+  }
+}
+.metrics {
+  gap: 8px;
+  padding: 8px;
+  background: var(--panel-shell);
+}
+.metric strong {
+  font-variant-numeric: tabular-nums;
+}
+.batch-heading {
+  padding-block: 8px 3px;
+  border: 0;
+  background: transparent;
+}
+.task-open {
+  align-self: stretch;
+  border-radius: var(--radius-control);
+}
+.task-flow {
+  padding: clamp(10px, 2vw, 18px);
+  border-inline-start: 1px solid var(--card-selected);
+}
+.flow-step {
+  padding: 8px;
+  border-top-color: var(--card-line);
+}
+.flow-step[aria-current='step'] {
+  border-radius: var(--radius-control);
+  background: var(--liquid-field);
+  box-shadow: var(--liquid-highlight);
+}
+
+.execution-brief {
+  padding: var(--workbench-inset);
+}
+.brief-task {
+  margin-block-start: 7px;
+  padding: 6px 9px;
+}
+.brief-task + .brief-task {
+  border-top-color: var(--card-line);
+}
+:is(.flow-case-popover, .card-preview) {
+  border-color: var(--liquid-rim);
+  background: var(--liquid-overlay);
+  box-shadow: var(--liquid-shadow);
+  backdrop-filter: blur(var(--workspace-glass-blur)) saturate(120%);
+}
+
+/* Bug 保持单卡结构，编号和状态沿用独立的上方信息区。 */
+.bug-sheet {
+  background: var(--glass);
+}
+.bug-page-toolbar {
+  padding: 2px 0 7px;
+  border-bottom: 1px solid var(--card-line);
+}
+.bug-toc {
+  padding: 7px;
+}
+.bug-toc h2 {
+  padding-inline: 5px;
+}
+.bug-toc button:where([data-card-title]) {
+  margin-block: 4px;
+}
+.bug-toc button > .bug-toc-card {
+  padding: 5px 9px 6px;
+  border-color: var(--card-line);
+  color: var(--ink);
+  background: var(--card-surface);
+  box-shadow: var(--liquid-highlight);
+}
+.bug-toc button:is(.bug-submitted, .bug-needs-review, .bug-declined) > .bug-toc-card {
+  color: var(--ink);
+  background: var(--card-surface);
+}
+.bug-toc button.bug-needs-review > .bug-toc-card {
+  border-inline-start-color: var(--waiting);
+}
+.bug-toc button.bug-declined > .bug-toc-card {
+  border-inline-start-color: var(--bad);
+}
+.bug-toc button.picked > .bug-toc-card {
+  border-color: var(--card-selected);
+  background: var(--card-selection);
+  box-shadow: var(--card-shadow);
+}
+@media (hover: hover) {
+  .bug-toc button:not(.picked):hover > .bug-toc-card {
+    border-color: var(--card-hover);
+    background: var(--card-surface);
+    box-shadow: var(--card-shadow);
+  }
+}
+.bug-toc-meta {
+  min-block-size: 18px;
+  margin-block-end: 3px;
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+.bug-toc-title {
+  font-weight: 610;
+  line-height: 1.45;
+}
+.bug-toc button .bug-toc-meta small {
+  color: var(--quiet);
+}
+.bug-entry {
+  border-color: var(--card-line);
+  background: var(--panel-shell);
+}
+.bug-entry > .entry-head {
+  padding-block-end: 6px;
+  border-bottom: 1px solid var(--card-line);
+}
+.issue-comment-list > li {
+  border-color: var(--card-line);
+  border-radius: var(--radius-card);
+  background: var(--card-surface);
+}
+:is(.bug-diagnostics, .issue-comments) > summary:focus-visible {
+  border-radius: var(--radius-control);
+}
+
+.bench-sheet.project-document-bar {
+  border-color: var(--card-line);
+  background: var(--card-surface);
+  box-shadow: var(--card-shadow);
+}
+.casebook-batch-results {
+  display: contents;
+}
+.casebook-page {
+  position: relative;
+}
+.casebook-batch-results--floating {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 10px;
+  inset-inline-end: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.report-bug-preview {
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-control);
+  background: var(--liquid-field);
+}
+.report-bug-preview th {
+  position: sticky;
+  top: 0;
+  background: var(--soft);
+  color: var(--ink);
+}
+
+/* 下拉保留原生输入与键盘语义，统一选中标记、行间距和边缘高光。 */
+.issue-state-options {
+  min-inline-size: min(184px, 70vw);
+  gap: 2px;
+  padding: 5px;
+  border-radius: var(--radius-card);
+  transform-origin: top left;
+}
+.issue-state-options .button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: var(--workspace-control-min);
+  padding-inline: 10px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.issue-state-options > .button[aria-pressed='true'] {
+  border-color: var(--card-line);
+  background: var(--card-selected-fill);
+}
+.issue-state-options > .button[aria-pressed='true']::after {
+  content: '✓';
+  color: var(--accent);
+}
+@supports selector(select::picker(select)) {
+  :is(.bench, #monitor, dialog, .masthead-controls) select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  :is(.bench, #monitor, dialog, .masthead-controls) select::picker-icon {
+    flex: none;
+    align-self: center;
+    margin-inline-start: auto;
+  }
+  :is(.bench, #monitor, dialog, .masthead-controls) select::picker(select) {
+    max-inline-size: min(32rem, calc(100vw - 24px));
+    max-block-size: min(420px, 65dvh);
+    padding: 5px;
+    border-radius: var(--radius-card);
+    overscroll-behavior: contain;
+    background: var(--liquid-glass);
+  }
+  :is(.bench, #monitor, dialog, .masthead-controls) option {
+    gap: 8px;
+    min-block-size: 32px;
+    padding: 5px 9px;
+    border-radius: calc(var(--radius-control) - 3px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :is(.bench, #monitor, dialog, .masthead-controls) option:checked {
+    color: var(--ink);
+    background-color: var(--card-selected-fill);
+  }
+  :is(.bench, #monitor, dialog, .masthead-controls) option:hover {
+    background-color: var(--liquid-control);
+  }
+  :is(.bench, #monitor, dialog, .masthead-controls) option::checkmark {
+    color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .issue-state-picker[open] > .issue-state-options {
+    animation: runner-menu-enter 200ms var(--runner-ease) both;
+  }
+  .browser-choice {
+    transition:
+      background-color var(--liquid-quick) var(--runner-ease),
+      border-color var(--liquid-quick) var(--runner-ease);
+  }
+}
+@keyframes runner-menu-enter {
+  from {
+    opacity: 0.65;
+    translate: 0 -5px;
+    scale: 0.985;
+  }
+}
+@media (max-width: 740px) {
+  .metrics {
+    gap: 4px;
+    padding: 5px;
+  }
+  .metric {
+    padding-inline: 5px;
+  }
+  .metric span {
+    font-size: clamp(10px, 2.8vw, 12px);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --panel-shell: var(--surface);
+    --card-fill: var(--graphite);
+    --card-line: var(--quiet);
+    --card-selected-fill: var(--selected);
+    --card-selected: var(--accent);
+  }
+  :is(.flow-case-popover, .card-preview) {
+    backdrop-filter: none;
+  }
+}
+
+/* 统一工具行的控件中心线，小屏按内容换行。 */
+:root {
+  --workspace-control-min: 36px;
+}
+:is(
+    .execution-toolbar,
+    #monitor .task-board .filters,
+    .bug-page-toolbar,
+    .project-document-bar,
+    .settings-section
+  )
+  :is(.button:not(.bare), input:not([type='checkbox'], [type='radio']), select) {
+  min-block-size: var(--workspace-control-min);
+  line-height: 1.35;
+}
+.project-document-bar.bench-sheet > p {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+}
+.project-document-bar.bench-sheet > .section-actions {
+  order: 1;
+  margin-inline-start: auto;
+}
+.workspace-toast-close {
+  display: inline-grid;
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  place-items: center;
+}
+@media (pointer: coarse) {
+  :root {
+    --workspace-control-min: 40px;
+  }
+}
+
+/* 工作台玻璃材质共用浅色基底，状态与阅读区域使用更高对比度。 */
+:root:has(.runner-workspace) {
+  color-scheme: light;
+  --paper: #e9f0ee;
+  --surface: #fbfdfc;
+  --soft: #edf3f2;
+  --ink: #152b31;
+  --quiet: #4e6268;
+  --accent: #006b78;
+  --rule: #c4d5d4;
+  --selected: #d9efed;
+  --graphite: #edf4f2;
+  --bad: #9d2645;
+  --bad-soft: #fce8ec;
+  --good: #12674a;
+  --good-soft: #ddf3e6;
+  --waiting: #80560a;
+  --waiting-soft: #fff0c6;
+  --blue-button: #006575;
+  --blue-button-hover: #00515e;
+  --workspace-glass-blur: 6px;
+  --glass-reading: linear-gradient(135deg, rgb(255 255 255 / 60%), rgb(247 253 251 / 44%));
+  --glass-shell: linear-gradient(145deg, rgb(255 255 255 / 25%), rgb(242 251 250 / 12%));
+  --glass-reading-field: rgb(255 255 255 / 46%);
+  --glass-directory-card: linear-gradient(130deg, rgb(255 255 255 / 57%), rgb(249 253 252 / 34%));
+  --glass-directory-selected: linear-gradient(
+    115deg,
+    rgb(218 245 239 / 88%),
+    rgb(238 253 249 / 65%)
+  );
+  --glass-top: rgb(255 255 255 / 54%);
+  --glass-bottom: rgb(247 250 250 / 27%);
+  --glass-tint: rgb(117 197 199 / 18%);
+  --glass-line: rgb(116 148 148 / 35%);
+  --glass-shadow: rgb(29 73 78 / 11%);
+  --liquid-bar-top: rgb(255 255 255 / 97%);
+  --liquid-bar-base: rgb(241 250 248 / 91%);
+  --liquid-rim: rgb(129 162 163 / 44%);
+  --liquid-edge: rgb(118 154 158 / 19%);
+  --liquid-sheen: #fff;
+  --liquid-field: rgb(255 255 255 / 86%);
+  --liquid-control: #ecf4f3;
+  --liquid-selected: #d3e9e7;
+  --liquid-depth: rgb(31 73 78 / 13%);
+  --liquid-overlay: #f8fcfb;
+  --liquid-scrim: rgb(29 50 55 / 33%);
+  --panel-shell: rgb(255 255 255 / 24%);
+  --card-line: rgb(112 142 147 / 25%);
+  --card-hover: #72b3b3;
+  --card-selected: #388b91;
+  --card-selected-fill: #daefec;
+  --card-surface: linear-gradient(130deg, rgb(255 255 255 / 74%), rgb(255 255 255 / 47%));
+  --card-selection: linear-gradient(115deg, #e3f6f1, #f1faf8);
+  --card-panel: linear-gradient(145deg, rgb(255 255 255 / 49%), var(--panel-shell));
+  --card-shadow: inset 0 1px #ffffffcf, 0 5px 18px rgb(48 73 85 / 7%);
+}
+.runner-workspace {
+  background:
+    radial-gradient(
+      ellipse 36% 59% at 76% 36%,
+      #ffdf72 5%,
+      #f5ce72 30%,
+      #f1c19c99 64%,
+      transparent 94%
+    ),
+    radial-gradient(ellipse 46% 72% at 0% 31%, #a7cedd 4%, #c3dfeb 53%, transparent 98%),
+    linear-gradient(119deg, #ecf3f4 25%, #f1eeec 55%, #edf3f3 88%);
+  background-attachment: fixed;
+}
+.runner-workspace .background-ribbon {
+  inset: -12px;
+  opacity: 0.34;
+  filter: blur(4px);
+  background: url('./ribbon.svg?no-inline') center top / 100% clamp(490px, 80vh, 950px) no-repeat;
+}
+@media (max-width: 600px) {
+  .runner-workspace .background-ribbon {
+    background-size: auto 64vh;
+    opacity: 0.22;
+  }
+}
+.runner-workspace .background-ribbon::before {
+  content: none;
+}
+.masthead .brand-mark {
+  display: block;
+  width: 29px;
+  height: 29px;
+  border: 0;
+  object-fit: contain;
+}
+.runner-workspace .masthead {
+  background: linear-gradient(110deg, #ffffff99, #f4faf96e, #ffffff91);
+  border-color: var(--card-line);
+}
+.bench-tabs::after {
+  background: linear-gradient(145deg, #fff, #f8fdfb);
+  box-shadow:
+    inset 0 1px #d3ffff82,
+    inset 0 -1px #82e6ff66,
+    0 3px 10px #0004;
+}
+.bug-sheet {
+  background: var(--glass-shell);
+}
+.settings.bench-sheet,
+.bug-records {
+  background: var(--glass-reading);
+  backdrop-filter: blur(var(--workspace-glass-blur)) saturate(118%);
+}
+.bug-records {
+  border-radius: var(--radius-card);
+}
+.bug-entry {
+  border: 0;
+  background: transparent;
+}
+.bug-toc {
+  --card-surface: var(--glass-directory-card);
+  --card-selection: var(--glass-directory-selected);
+  background: var(--glass-shell);
+}
+.bug-toc button > .bug-toc-card {
+  border-radius: 13px;
+  box-shadow: inset 0 1px #b5f1ff0d;
+}
+.bug-toc button.picked > .bug-toc-card {
+  box-shadow:
+    inset 3px 0 #319c9d,
+    inset 0 1px #defbff32,
+    0 3px 12px rgb(30 65 74 / 13%);
+}
+.bug-toc-meta {
+  column-gap: 7px;
+}
+:is(.dispatch-board, .project-document-bar.bench-sheet) {
+  background: var(--card-panel);
+  box-shadow:
+    inset 0 1px #c0f8ff29,
+    0 8px 28px #34585814;
+}
+.section-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.section-head h2::before {
+  content: '';
+  width: 4px;
+  height: 0.9em;
+  border-radius: 3px;
+  background: linear-gradient(#99e7ee, #4087ba);
+}
+.settings-template textarea,
+.bug-document .document-title,
+.bug-note textarea {
+  background: var(--glass-reading-field);
+}
+#monitor .metrics {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#monitor .metric {
+  background: var(--card-surface);
+}
+#monitor .metric[aria-pressed='true'] {
+  background: var(--card-selection);
+  box-shadow: inset 0 2px #94e9ff;
+}
+.workspace-view:has(.project-document-bar) > .project-document-bar {
+  border-inline-start: 3px solid #36969f;
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root:has(.runner-workspace) {
+    --panel-shell: var(--surface);
+    --card-panel: var(--surface);
+    --card-surface: var(--surface);
+    --card-line: var(--quiet);
+    --glass-reading-field: var(--surface);
+    --glass-directory-card: var(--surface);
+    --glass-directory-selected: var(--selected);
+  }
+  .runner-workspace {
+    background: var(--paper);
+  }
+  .runner-workspace .background-ribbon {
+    display: none;
+  }
+  .runner-workspace :is(.masthead, .bench-sheet, .dispatch-board, .bug-toc, .bug-records) {
+    background: var(--surface);
+  }
+  :is(.settings.bench-sheet, .bug-records) {
+    backdrop-filter: none;
+  }
+}
+
+.project-document-bar.report-start,
+.project-document-bar.bench-sheet {
+  padding: 8px var(--workbench-inset);
+}
+.project-document-bar.report-start > .section-actions {
+  margin-inline-start: 0;
+}
+.runner-workspace .casebook-frame {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bug-records .bug-document .document-content {
+    animation: runner-reading-enter 170ms ease-out;
+  }
+  @keyframes runner-reading-enter {
+    from {
+      opacity: 0.87;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "ready",
+  "project_id": "example",
+  "action_version": "example-v1",
+  "environment": "http://127.0.0.1:8765/",
+  "start_url": "http://127.0.0.1:8765/index.html",
+  "target_kind": "page",
+  "jev_project": "vendor/jev-ultrafast",
+  "inputs": {"platform": "web", "name": "Sample text"},
+  "actions": [
+    {"id": "wait-for-field", "action": "example.form.visible"},
+    {"id": "fill-field", "action": "example.form.fill"}
+  ]
+}

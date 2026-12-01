@@ -1,0 +1,7 @@
+<section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+<div class="page-intro"><div><h2>本次测试覆盖</h2></div><span class="date-stamp">报告整理日期 · {{reportDate}}</span></div>
+{{summaryBand}}
+<div class="overview-layout"><section class="coverage-panel glass" aria-labelledby="coverage-title"><div class="section-heading"><h3 id="coverage-title">测试功能清单</h3><small>{{coverageSummary}}</small></div>
+<table class="coverage-table"><caption class="sr-only">各功能覆盖范围、用例数量及P0至P3优先级分布</caption><colgroup><col class="feature-col"><col class="total-col"><col class="priority-col"><col class="priority-col"><col class="priority-col"><col class="priority-col"></colgroup><thead><tr><th scope="col">测试功能 / 覆盖内容</th><th scope="col">用例数</th><th scope="col">P0</th><th scope="col">P1</th><th scope="col">P2</th><th scope="col">P3</th></tr></thead><tbody>{{coverageRows}}</tbody><tfoot>{{coverageTotals}}</tfoot></table></section>
+<aside class="overview-aside"><section class="side-block glass"><h3>用例优先级分布</h3>{{casePriorityRows}}<p class="source-note">优先级沿用测试用例中的原始标记</p></section><section class="side-block glass"><h3>Bug 优先级分布</h3><div class="bug-mini-stats">{{bugPriorityBadges}}</div><p class="source-note">逐条查看复现步骤、预期结果、实际结果与截图</p><button type="button" class="side-link" id="open-bugs">查看 Bug 记录<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></section></aside></div>
+</section>

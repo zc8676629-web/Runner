@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Runner 运行看板</title>
+    <link rel="stylesheet" href="/dashboard.css" />
+    <script src="/dashboard.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="shell masthead-inner">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Runner</div>
+        <div class="connection loading" id="connection" role="status">正在读取</div>
+      </div>
+    </header>
+    <main class="shell">
+      <header class="page-head">
+        <div>
+          <h1>运行看板</h1>
+          <p id="scope">正在读取测试记录</p>
+        </div>
+        <button type="button" class="button" id="refresh">立即刷新</button>
+      </header>
+      <section class="metrics" id="metrics" aria-label="按任务状态筛选"></section>
+      <div class="workspace">
+        <section class="task-board" aria-labelledby="task-heading">
+          <div class="section-head">
+            <h2 id="task-heading">执行任务</h2>
+            <span id="row-count" class="quiet"></span>
+          </div>
+          <div class="filters">
+            <label
+              >产品
+              <select id="project">
+                <option value="">全部产品</option>
+              </select></label
+            >
+            <label
+              >测试批次
+              <select id="queue">
+                <option value="">全部批次</option>
+              </select></label
+            >
+            <label class="search"
+              >查找 <input id="search" type="search" placeholder="任务、步骤或批次"
+            /></label>
+          </div>
+          <div class="columns" aria-hidden="true">
+            <span>测试任务</span><span>状态</span><span>做到哪一步</span><span>进度</span><span>结果</span>
+          </div>
+          <div id="rows" class="rows"></div>
+          <div class="more">
+            <button class="button" id="more" type="button" hidden>显示更多</button>
+          </div>
+        </section>
+        <aside class="detail" id="detail" aria-labelledby="detail-heading">
+          <div class="section-head"><h2 id="detail-heading">任务详情</h2></div>
+          <div id="detail-body" class="detail-body">
+            <p class="empty">点一条测试任务查看详情。</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

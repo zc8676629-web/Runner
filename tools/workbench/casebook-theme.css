@@ -1,0 +1,608 @@
+/* 仅在 Runner 工作台内使用。导出及保存时原编辑器会剔除 data-runtime 样式。 */
+@media screen {
+  html:root,
+  html:root[data-theme] {
+    color-scheme: light;
+    --color-paper: #eef3f0;
+    --color-surface: #fcfdfb;
+    --color-sidebar: #edf6f3;
+    --color-list-surface: #f5faf7;
+    --color-soft: #eaf2ef;
+    --color-hover: #deefea;
+    --color-ink: #172b30;
+    --color-body: #283d42;
+    --color-muted: #506569;
+    --color-rule: #c7d7d4;
+    --color-control-rule: #a4bcb9;
+    --color-accent: #006773;
+    --color-accent-hover: #00525c;
+    --color-accent-ink: white;
+    --color-accent-soft: #daeeea;
+    --color-focus: #087582;
+    --color-success: #175f40;
+    --color-success-soft: #dff1e4;
+    --color-danger: #923548;
+    --color-danger-soft: #fae6e9;
+    --color-warning: #785212;
+    --color-warning-soft: #fff0c5;
+    --color-neutral-soft: #e8efed;
+    --color-progress-surface: #eff8f3;
+    --color-progress-track: #c7dbd6;
+    --color-progress-fill: #18858d;
+    --color-progress-fill-end: #57b3a2;
+    --color-progress-ink: var(--color-ink);
+    --color-progress-muted: var(--color-muted);
+    --color-progress-number: var(--color-accent);
+    --studio-rail: var(--color-sidebar);
+    --studio-rail-active: #d9ece6;
+    --studio-rail-focus: #117780;
+    --studio-rail-ink: var(--color-ink);
+    --studio-rail-muted: var(--color-muted);
+    --studio-rail-rule: var(--color-rule);
+    --studio-outline: #419b9b;
+    --studio-glass: #f9fcfa;
+    --studio-header-glass: #f4faf7eb;
+    --studio-progress: #1e9298;
+    --studio-progress-track: var(--color-progress-track);
+    --studio-warm: #d3a855;
+    --color-shadow: rgb(39 78 75 / 15%);
+    --glass-blur: 6px;
+    --glass-sky: var(--color-paper);
+    --glass-header-material: #f6fbf8ed;
+    --glass-sidebar-material: #edf6f1ed;
+    --glass-progress-material: #e6f3ed;
+    --glass-edge: #ffffffbd;
+    --glass-edge-low: #a6c2b966;
+    --glass-highlight: #ffffffea;
+    --glass-reflection: #ffffff63;
+    --glass-shadow-color: #31594f21;
+    --glass-shadow-deep: #31594f38;
+    --color-header: var(--color-surface);
+    --color-overlay: #1a39324f;
+    --glass-reading-material: #ffffffc4;
+    --glass-toolbar-material: #f9fcfa99;
+    --glass-list-material: #f1f7f3eb;
+    --glass-dialog-material: #fbfdfb;
+    --color-nav-active: #fff;
+    --font-body:
+      Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  body {
+    background: var(--color-paper);
+  }
+  .app-header {
+    background: var(--color-surface);
+    border-color: var(--color-rule);
+  }
+  .sidebar {
+    background: var(--studio-rail);
+  }
+}
+
+/* 用例编辑器和报告阅读页共享边缘高光与控件材质，仅在工作台展示。 */
+@media screen {
+  html:root {
+    --runner-doc-glass: linear-gradient(135deg, #ffffffa8, #fbfdfb65);
+    --runner-doc-card: linear-gradient(145deg, #ffffffbd, #fffffe7d 74%);
+    --runner-doc-active: linear-gradient(145deg, #dcf2ea, #f0f9f5 74%);
+    --runner-doc-rim: rgb(101 142 137 / 31%);
+    --runner-doc-shine: inset 0 1px 0 #fff;
+    --runner-doc-shadow: 0 8px 24px rgb(41 77 72 / 13%), var(--runner-doc-shine);
+    --runner-doc-ease: cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  :is(.app-header, .sidebar, .bug-toolbar, .filterbar, .detail-actions, .dialog-foot) {
+    background: var(--runner-doc-glass);
+    border-color: var(--runner-doc-rim);
+    box-shadow: var(--runner-doc-shine);
+  }
+  :is(.app-header, .bug-toolbar, .nav-tabs, .workspace-view-nav, dialog, .toast) {
+    backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  }
+  :is(.nav-tabs, .workspace-view-nav, .status-tabs) {
+    border-radius: 999px;
+    border-color: var(--runner-doc-rim);
+    box-shadow: var(--runner-doc-shine);
+  }
+  :is(.nav-tabs button, .workspace-view-nav button, .status-tabs button) {
+    border-radius: 999px;
+  }
+  :is(
+    .case-row,
+    .bug-option,
+    .coverage-panel,
+    .side-block,
+    .progress-panel,
+    .case-list-pane,
+    .bug-directory,
+    .bug-detail,
+    .step-example-panel,
+    .empty-state.glass
+  ) {
+    border-color: var(--runner-doc-rim);
+    border-radius: 16px;
+    background-color: var(--color-surface);
+    box-shadow: var(--runner-doc-shine);
+  }
+  :is(button.case-row, .bug-option, .side-block, .coverage-panel) {
+    background: var(--runner-doc-card);
+  }
+  :is(
+    button.case-row.is-selected,
+    .bug-option[aria-current='true'],
+    .nav-tabs [aria-selected='true']
+  ) {
+    border-color: var(--color-accent);
+    background: var(--runner-doc-active);
+    box-shadow: var(--runner-doc-shadow);
+  }
+  :is(.bug-toolbar, .filterbar) :is(select, input[type='search']),
+  #workspace-filters .filterbar :is(input[type='search'], select) {
+    border-radius: 12px;
+    border-color: var(--runner-doc-rim);
+    background-color: var(--color-list-surface);
+  }
+  :is(button, a, summary, input, select, textarea):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  :is(dialog, .toast) {
+    border-color: var(--runner-doc-rim);
+    border-radius: 20px;
+    background: var(--glass-dialog-material);
+    box-shadow: var(--runner-doc-shadow);
+  }
+  :is(.bug-detail, .case-list-pane, .bug-directory, .coverage-panel) {
+    scrollbar-color: var(--color-control-rule) transparent;
+  }
+  @supports selector(select::picker(select)) {
+    select,
+    select::picker(select) {
+      appearance: base-select;
+    }
+    select {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    select::picker-icon {
+      flex: none;
+      align-self: center;
+      margin-inline-start: auto;
+    }
+    select::picker(select) {
+      max-block-size: min(420px, 65dvh);
+      max-inline-size: calc(100vw - 24px);
+      padding: 5px;
+      border: 1px solid var(--runner-doc-rim);
+      border-radius: 14px;
+      color: var(--color-ink);
+      background: var(--glass-dialog-material);
+      box-shadow: var(--runner-doc-shadow);
+    }
+    option {
+      min-block-size: 34px;
+      align-items: center;
+      padding: 5px 9px;
+      border-radius: 8px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    option:is(:checked, :hover) {
+      background: var(--color-accent-soft);
+    }
+    option::checkmark {
+      color: var(--color-accent);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(input, select, textarea) {
+      transition:
+        border-color 140ms var(--runner-doc-ease),
+        box-shadow 140ms var(--runner-doc-ease);
+    }
+    :is(button.case-row, .bug-option) {
+      transition:
+        transform 160ms var(--runner-doc-ease),
+        border-color 160ms var(--runner-doc-ease),
+        background-color 160ms var(--runner-doc-ease),
+        box-shadow 160ms var(--runner-doc-ease);
+    }
+    dialog[open],
+    [role='tabpanel']:not([hidden]) {
+      animation: runner-document-enter 220ms var(--runner-doc-ease);
+    }
+    @supports selector(select::picker(select)) {
+      select:open::picker(select) {
+        animation: runner-document-enter 160ms var(--runner-doc-ease);
+      }
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    html:root {
+      --runner-doc-glass: var(--color-surface);
+      --runner-doc-card: var(--color-surface);
+      --runner-doc-active: var(--color-accent-soft);
+      --runner-doc-rim: var(--color-control-rule);
+    }
+    :is(.app-header, .bug-toolbar, .nav-tabs, .workspace-view-nav, dialog, .toast) {
+      backdrop-filter: none;
+    }
+  }
+}
+@keyframes runner-document-enter {
+  from {
+    opacity: 0.72;
+    translate: 0 4px;
+  }
+}
+
+@media screen {
+  .app-header:has(> #progress-panel) {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .app-header > .header-actions {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px 8px;
+    min-inline-size: 0;
+  }
+  .runner-batch-anchor {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-inline-size: 100%;
+  }
+  .app-header .runner-batch-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--toolbar-control-height, 40px);
+    padding: 5px 10px;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .runner-batch-notice {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--color-success);
+  }
+  .app-header > #progress-panel {
+    display: grid;
+    flex: 1 0 9rem;
+    align-content: center;
+    align-self: center;
+    box-sizing: border-box;
+    block-size: auto;
+    min-block-size: var(--toolbar-control-height, 40px);
+    gap: 5px;
+    padding: 6px 10px;
+  }
+  .app-header .header-progress-summary {
+    align-items: center;
+    block-size: auto;
+    gap: 5px 10px;
+    padding: 0;
+  }
+  .app-header .header-progress-summary #progress-caption {
+    min-inline-size: 0;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .app-header .header-progress-summary #progress-value {
+    flex: none;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+  .app-header #progress-panel .progress-track {
+    position: relative;
+    inset: auto;
+    inline-size: 100%;
+    block-size: 4px;
+    margin: 0;
+    border-radius: 999px;
+  }
+  #workspace-filters .filterbar {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #workspace-filters .filterbar .search-field {
+    min-inline-size: min(100%, 10rem);
+  }
+  #workspace-filters .filterbar :is(input[type='search'], select),
+  #workspace-filters #reset-filters {
+    min-block-size: max(40px, var(--filter-control-height, 40px));
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+  @supports selector(select::picker(select)) {
+    #workspace-filters .filterbar select {
+      padding-inline: 12px;
+    }
+  }
+  @media (max-width: 760px) {
+    .app-header > .header-actions {
+      justify-content: flex-start;
+    }
+    .app-header > #progress-panel {
+      padding-inline: 8px;
+    }
+    .app-header > .brand {
+      flex-wrap: wrap;
+    }
+    #workspace-filters :is(.priority-field, .smoke-field) {
+      flex: 1 1 7.2rem;
+    }
+  }
+  @media (max-width: 520px) {
+    #workspace-filters .filterbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 6px;
+    }
+    #workspace-filters .filterbar .search-field {
+      grid-column: 1 / -1;
+    }
+    #workspace-filters .filterbar :is(label, select) {
+      min-inline-size: 0;
+    }
+    #workspace-filters #reset-filters {
+      padding-inline: 7px;
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 430px) {
+    .app-header .header-progress-summary #progress-caption {
+      font-size: 0.6875rem;
+    }
+    .runner-batch-anchor {
+      flex-wrap: wrap;
+    }
+  }
+}
+
+/* 透明页边连接宿主的丝带，步骤和长正文拥有稳定的阅读底色。 */
+@media screen {
+  html:root {
+    background: transparent;
+  }
+  html:root body {
+    background: transparent;
+  }
+  .app-header {
+    background: var(--runner-doc-glass);
+  }
+  .sidebar {
+    background: var(--runner-doc-glass);
+  }
+  .case-layout {
+    background: transparent;
+  }
+  .case-layout .case-list-pane,
+  .bug-workbench .bug-directory {
+    background: var(--runner-doc-glass);
+  }
+  .detail-pane,
+  .bug-workbench .bug-detail {
+    background: var(--glass-reading-material);
+  }
+  :is(.coverage-panel, .side-block).glass {
+    background: var(--runner-doc-card);
+  }
+  .case-list-pane .case-row {
+    border: 1px solid var(--runner-doc-rim);
+    border-radius: 13px;
+    background: var(--runner-doc-card);
+  }
+  .case-list-pane .case-row.is-selected {
+    background: var(--runner-doc-active);
+    border-color: var(--studio-outline);
+    box-shadow: inset 3px 0 var(--color-accent);
+  }
+  .app-header > #progress-panel {
+    background: linear-gradient(125deg, #e2f1e9, #f6faf4);
+    border: 1px solid var(--runner-doc-rim);
+    border-radius: 13px;
+  }
+  .app-header .progress-fill::before {
+    background: linear-gradient(90deg, #198d98, #58ad9d);
+  }
+  .detail-pane .detail-section h3::before {
+    background: var(--color-accent);
+  }
+  .summary-band.glass {
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .summary-band .metric {
+    min-inline-size: 0;
+    padding: clamp(10px, 1.8vw, 24px);
+    border: 1px solid var(--runner-doc-rim);
+    border-radius: 16px;
+    background: var(--runner-doc-card);
+  }
+  .summary-band .metric-value {
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media screen and (prefers-contrast: more), screen and (prefers-reduced-transparency: reduce) {
+  html:root {
+    --glass-reading-material: var(--color-surface);
+    --glass-toolbar-material: var(--color-surface);
+  }
+  html:root body,
+  .app-header,
+  .sidebar {
+    background: var(--color-surface);
+  }
+}
+
+/* 工作台内的文档页把首屏空间留给用例和报告正文。 */
+@media screen {
+  html[data-workspace-views='collapsible'] .app-header {
+    min-block-size: auto;
+    padding-block: 6px;
+    padding-inline: clamp(8px, 1vw, 16px);
+  }
+  html[data-workspace-views='collapsible'] .workspace {
+    padding-inline: clamp(6px, 0.8vw, 12px);
+  }
+  .case-list-pane .case-row > .case-row-main,
+  .case-list-pane button.case-row {
+    gap: 5px;
+    padding: 6px 9px;
+  }
+  .case-list-pane .case-row:has(> .case-row-main) {
+    padding: 0;
+  }
+  /* 每张卡片都为右上角的备注角标留位，让状态按钮在列表中对齐。 */
+  .case-list-pane .case-row > .case-result-marker {
+    inset-block-start: 6px;
+    inset-inline-end: calc(2rem + 4px);
+  }
+  .case-list-pane .case-row > .case-row-main > .case-meta {
+    min-block-size: 22px;
+    padding-inline-end: 8rem;
+  }
+}
+
+/* 复用用例页的指针坐标，匹配 Bug 目录的倾角、上浮距离和过渡。 */
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .case-list-pane .case-list:not(.is-list-animating) > .case-row {
+    --runner-card-ease: cubic-bezier(0.2, 0.75, 0.24, 1);
+    transition:
+      translate 160ms var(--runner-card-ease),
+      transform 180ms var(--runner-card-ease),
+      box-shadow 160ms var(--runner-card-ease);
+  }
+  .case-list-pane .case-list:not(.is-list-animating) > .case-row.is-pointer-active {
+    z-index: 1;
+    translate: 0 -5px;
+    transform: perspective(650px) rotateX(calc(var(--tilt-x, 0deg) * 0.75))
+      rotateY(var(--tilt-y, 0deg));
+    box-shadow: 0 6px 14px var(--glass-shadow-deep);
+  }
+  .case-list-pane .case-list:not(.is-list-animating) > .case-row.is-selected.is-pointer-active {
+    box-shadow:
+      inset 3px 0 var(--color-accent),
+      0 6px 14px var(--glass-shadow-deep);
+  }
+  .case-list-pane .case-list:not(.is-list-animating) > .case-row.is-pointer-active::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle 108px at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(180 218 255 / 24%),
+      transparent
+    );
+    pointer-events: none;
+  }
+  /* 上浮后延续卡片下沿的悬停判定，避免鼠标停在底边时反复进出。 */
+  .case-list-pane .case-list:not(.is-list-animating) > .case-row.is-pointer-active::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 -2px -7px;
+  }
+}
+
+@media screen {
+  /* 内嵌报告从首帧使用完整宽度，含截图的页脚可能很晚才解析到。 */
+  html:root {
+    --report-max: 100%;
+  }
+  html:has(head > #report-style) {
+    scrollbar-gutter: stable;
+  }
+  .app-header .header-inner {
+    min-block-size: 0;
+    padding: 6px clamp(8px, 1vw, 16px);
+    gap: 6px 12px;
+  }
+  .header-inner .nav-tabs button {
+    min-block-size: 34px;
+    inline-size: clamp(84px, 11vw, 142px);
+    padding: 4px 6px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  main:has(> #panel-overview) {
+    padding: 9px clamp(8px, 1vw, 16px) 0;
+  }
+  .page-intro,
+  .summary-band.glass {
+    margin-block-end: 9px;
+  }
+  .summary-band .metric,
+  .overview-layout .side-block {
+    padding: 8px 10px;
+  }
+  .summary-band .metric-value {
+    font-size: clamp(22px, 2vw, 32px);
+  }
+  .overview-layout,
+  .overview-layout .overview-aside {
+    gap: 9px;
+  }
+  .coverage-panel .section-heading,
+  .coverage-table :is(td, th),
+  .coverage-table :is(th:first-child, td:first-child, th:last-child, td:last-child) {
+    padding: 8px 10px;
+  }
+  :is(#panel-bugs, #panel-optimizations) .bug-toolbar {
+    gap: 7px;
+    margin-block-end: 8px;
+    padding: 6px 9px;
+  }
+  :is(#panel-bugs, #panel-optimizations) .bug-workbench {
+    gap: 9px;
+  }
+  .bug-workbench :is(.directory-heading, .bug-list, .bug-option) {
+    padding: 6px 9px;
+  }
+  .bug-workbench .bug-option-meta {
+    margin-block-end: 3px;
+  }
+  .bug-workbench .bug-article {
+    padding: 10px clamp(10px, 1.1vw, 18px);
+  }
+  .bug-workbench .detail-heading {
+    padding-block-end: 8px;
+    margin-block-end: 10px;
+  }
+  .bug-workbench .bug-section + .bug-section {
+    margin-block-start: 12px;
+  }
+  .bug-workbench .bug-section h3 {
+    margin-block-end: 5px;
+  }
+  .report-footer {
+    padding: 8px clamp(8px, 1vw, 16px) 12px;
+  }
+  @media (min-width: 761px) {
+    html:root {
+      --report-header-height: 60px;
+    }
+    :is(#panel-bugs, #panel-optimizations) .bug-workbench {
+      grid-template-columns: clamp(215px, 22%, 310px) minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .header-inner .nav-tabs button {
+      inline-size: 0;
+      flex: 1;
+    }
+  }
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="demo-token" content="__TOKEN__" />
+    <title>Jev Ultrafast · 中文实时对比</title>
+    <script>
+      if (location.protocol === 'file:') document.documentElement.classList.add('source-file');
+      else {
+        const sheet = document.createElement('link');
+        sheet.rel = 'stylesheet'; sheet.href = '/style.css'; document.head.append(sheet);
+      }
+    </script>
+    <style>
+      #source-file-help{display:none}
+      html.source-file body{margin:0;background:#f7f8f3;color:#25372a;font:17px/1.8 "PingFang SC","Microsoft YaHei",sans-serif}
+      html.source-file body>*{display:none!important}
+      html.source-file #source-file-help{display:block!important;max-width:720px;margin:10vh auto;padding:32px}
+      #source-file-help h1{font-size:28px}#source-file-help a{color:#176743;font-weight:600}
+      #source-file-help code{overflow-wrap:anywhere}
+    </style>
+  </head>
+  <body>
+    <section id="source-file-help">
+      <h1>请通过本机服务打开实时演示</h1>
+      <p>当前打开的是页面源文件。实时演示的样式、操作和模型接口由本机服务提供。</p>
+      <p>打开：<a href="http://127.0.0.1:8767/">http://127.0.0.1:8767/</a></p>
+      <p>若地址无法访问，请先双击项目目录下的“启动中文实时演示.command”，再打开上述地址。</p>
+      <p>此页面不会自动切换或聚焦浏览器标签页。</p>
+    </section>
+    <header>
+      <a href="/" aria-label="演示首页" class="brand"
+        >browser<span>use</span> <i>×</i> TypeSafe</a
+      >
+      <div class="local"><span class="dot"></span> Jev Ultrafast</div>
+    </header>
+    <main><div class="modebar"><button id="mode-jev" class="primary" type="button" aria-pressed="true">Jev 操作</button><button id="mode-human" type="button" aria-pressed="false">人工操作</button><span>两种模式使用同一份中文页面与初始数据</span></div>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">浏览器操作 · 实时判断</p>
+          <h1>同一个目标，亲手操作或交给 Jev</h1>
+          <p>
+            人工模式可以直接操作酒店页面；Jev 模式实时读取当前页面，选择动作和目标，再由程序执行。
+
+          </p>
+        </div>
+        <div class="model-tag">Jev 实时判断 <span>＋文字辅助模型</span></div>
+      </section>
+      <form id="task-form">
+        <div class="task-label">
+          <label for="goal">任务目标</label
+          ><select id="scenario" name="scenario" aria-label="演示场景">
+
+            <option value="travel" selected>酒店搜索与筛选</option>
+            <option value="research">文章检索与阅读</option>
+          </select><select id="preset" aria-label="示例任务"><option value="flower">花庭旅舍筛选</option><option value="glass">玻璃花房酒店筛选</option><option value="mountain">山岚旅居筛选</option><option value="custom">自定义目标</option></select><select id="seed" aria-label="页面排列"><option value="original">原始排列</option><option value="reverse">反转酒店排列</option></select></div>
+        <div class="task-row">
+          <textarea id="goal" name="goal" rows="5">
+搜索里斯本的设计型住宿，勾选免费取消，并打开花庭旅舍。</textarea
+          ><button type="submit" id="start" class="primary">
+            开始 Jev 演示 <span>↗</span>
+          </button>
+        </div>
+      </form>
+      <div id="human-tools" class="toolbar" hidden><button type="button" class="primary" id="human-start">开始人工计时</button><button type="button" id="human-finish" disabled>完成并记录</button><button type="button" id="human-reset">重置页面</button><span id="human-clock">未开始计时</span><span id="human-count">0 个操作</span></div><div class="toolbar" id="jev-tools">
+        <div class="status">
+          <span class="dot" id="status-dot"></span
+          ><span id="status" role="status">准备就绪</span>
+        </div>
+        <div class="controls"><label class="overlay-control"><input name="pace" id="pace" type="checkbox"> 分步慢速展示</label>
+          <label class="overlay-control"
+            ><input name="overlays" id="overlays" type="checkbox" checked />
+            显示目标编号</label
+          ><button type="button" id="choose" disabled>选择下一步</button
+          ><button type="button" id="execute" disabled>执行选择</button
+          ><button type="button" id="auto" disabled>自动运行</button
+          ><button type="button" id="stop" hidden>暂停</button>
+        </div>
+      </div>
+      <div id="error" role="alert" hidden></div>
+      <div class="run-metrics" id="run-metrics"><div><span>本轮实际用时（含网络）</span><strong id="live-clock">尚未开始</strong><small id="backend-clock">后台执行 0.00 秒</small></div><div><span>Jev 判断</span><strong id="jev-calls">0 次</strong></div><div><span>文字辅助</span><strong id="helper-calls">0 次</strong></div><div><span>文字辅助用时</span><strong id="helper-time">0.00 秒</strong></div></div>
+      <section class="workspace">
+        <div class="browser-panel">
+          <div class="browser-bar">
+
+            <span id="url">本地示例页面</span
+            ><span class="live">实时</span>
+          </div>
+          <iframe id="human-frame" title="可直接操作的中文酒店页面" hidden></iframe><div class="viewport" id="viewport">
+            <div class="empty" id="empty">
+              <p class="empty-symbol">[ ↗ ]</p>
+              <h2>观察真实决策过程</h2>
+              <p>
+                先点击“开始 Jev 演示”，再选择单步查看或自动运行。
+              </p>
+            </div>
+            <img
+              id="screenshot"
+              alt="Jev 当前操作页面的真实截图"
+              hidden
+            />
+            <div id="targets"></div>
+          </div>
+          <div class="browser-footer">
+            <span id="page-title">独立演示标签页</span
+            ><span>页面观察 → Jev 选择 → 浏览器执行</span>
+          </div>
+        </div>
+        <aside>
+          <div class="aside-header">
+            <div>
+              <p class="eyebrow">动作与目标</p>
+              <h2 id="choice-title">等待页面</h2>
+            </div>
+            <span id="action-count">0 个元素</span>
+          </div>
+          <div id="plan" class="plan"></div>
+          <div class="metrics">
+            <div><span>判断耗时</span><strong id="latency">—</strong></div>
+            <div>
+              <span>目标置信度</span><strong id="confidence">—</strong>
+            </div>
+            <div>
+              <span>操作类型</span
+              ><strong id="completion">—</strong>
+            </div>
+          </div>
+          <div id="operation-choices" class="operation-choices"></div>
+          <p class="distribution-label">
+            当前页面元素
+            <span id="ranking-note">选择后查看排序</span>
+          </p>
+          <p class="sidebar-explain">这里列出当前页面可操作的控件。Jev 判断后显示候选排序、概率和选中目标。</p><div id="choices" class="choices">
+            <p class="muted">尚未读取页面。点击“开始 Jev 演示”后，这里会显示实际按钮、输入框和下拉项。</p>
+          </div>
+          <p class="aside-note">
+            同一次请求选择动作与目标。<br />只有填写操作才调用文字辅助模型。
+          </p>
+        </aside>
+      </section>
+      <section class="comparison"><div><h2>本轮对比</h2><p>同一目标、场景与排列才能比较。两侧使用本页浏览器的实际计时；Jev 用时包含网络往返、模型判断、文字填写和自动步骤间隔，扣除人为暂停与分步查看。后台执行时间单独展示。</p></div><div class="comparison-grid"><div><span>人工操作</span><strong id="human-result">尚未完成</strong><small id="human-outcome">亲手操作后，点击完成并记录</small></div><div><span>Jev 操作</span><strong id="jev-result">尚未完成</strong><small id="jev-outcome">显示真实调用、操作和最终状态</small></div><div><span>本轮用时差</span><strong id="difference">—</strong><small id="difference-note">完成两种模式后显示</small></div></div></section><section class="trace">
+        <div class="trace-heading">
+          <h2>执行记录 <span id="step-count">0 个操作</span></h2>
+          <button type="button" id="download" disabled>导出真实记录 ↓</button>
+        </div>
+        <div id="history">
+          <p class="muted">每次操作后记录页面的实际变化。</p>
+        </div>
+      </section>
+      <details>
+        <summary>查看发送给模型的当前状态</summary>
+        <pre id="model-state">
+开始后显示页面观察与实际请求。</pre>
+      </details>
+      <details><summary>演示说明与计时口径</summary><p>此版本实时调用 Jev，并沿用原项目的页面观察、动作及目标选择、文字辅助模型、Browser Harness 和浏览器执行逻辑。任务只提供目标，没有内置点击路线；可以修改目标或反转酒店排列后重新运行。</p><p>人工模式加载可交互的同源页面；Jev 模式显示受控页面截图及真实模型返回。两轮各自从全新页面开始。原始酒店数据已全中文化，不产生真实订单。</p><p>人工操作数按填写完成、提交搜索、选择、勾选与打开等操作记录；Jev 按浏览器动作回执记录。“本轮实际用时”从页面就绪后的首个执行请求发出开始，到最终响应解析完成为止，使用浏览器单调时钟，包含网络往返、模型调用、浏览器操作、失败请求和自动步骤间隔，扣除人为暂停与分步查看。“后台执行”仅累计服务器处理命令的时间。点击暂停时，已经发出的请求先完成，再冻结计时。刷新或接续已有任务时，未记录完整本页耗时的轮次不参与速度比较。建议对比时使用自动运行。自定义任务保留最终状态，由展示者核对目标。</p></details><footer>
+        <span>基于 Jev Ultrafast · 原始决策与执行链路</span
+        ><span id="helper">文字辅助模型待连接</span>
+      </footer>
+    </main>
+    <script>
+      if (location.protocol !== 'file:') {
+        const app = document.createElement('script');
+        app.type = 'module'; app.src = '/app.js'; document.body.append(app);
+      }
+    </script>
+  </body>
+</html>

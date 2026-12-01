@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".venv", "local", ".idea", "action-library/versions"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests and old import entrypoints deliberately establish their import path first.
+"execution-runtime/tests/*.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["execution-runtime/tests", "tests"]
+addopts = "-p no:cacheprovider"

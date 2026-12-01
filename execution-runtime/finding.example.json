@@ -1,0 +1,20 @@
+{
+  "id": "SAMPLE-001",
+  "project_id": "example",
+  "title": "示例输入框保留旧值",
+  "object": {
+    "id": "sample-form",
+    "name": "本地示例表单",
+    "url": "http://127.0.0.1:8765/index.html"
+  },
+  "observed_at": "2000-01-01T00:00:00Z",
+  "steps": [
+    {
+      "text": "在示例表单的 Name 输入框填写文本"
+    }
+  ],
+  "actual": "输入框保留旧值",
+  "expected": "输入框显示刚填写的文本",
+  "expected_source": "示例检查点",
+  "evidence_source": "本地输入框的 DOM 读数"
+}

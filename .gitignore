@@ -1,0 +1,42 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/
+.env
+.env.*
+!.env.example
+*.key
+local/
+queues/
+bug-drafts/*
+action-library/versions/
+execution-runtime/project-data/
+execution-runtime/locks/
+
+# IDE settings and personal breakpoints do not belong in distribution archives.
+.idea/
+.vscode/
+
+# 本机凭据、浏览器会话与转发配置由接收方单独配置，不进入仓库。
+auth.json
+browser-session.json
+invitation.json
+cpolar.yml
+*.pem
+*.pfx
+*.log
+*.zip
+.DS_Store
+
+# 与源码分享规则一致：锁与产品运行状态留在本机。
+locks/
+project-data/
+.workbuddy/
+skills/**/project-location.json
+
+.playwright-mcp/
+*.sqlite*
+*.db
+*.egg-info/

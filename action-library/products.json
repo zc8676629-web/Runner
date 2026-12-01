@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "products": {
+    "example": {
+      "name": "本地示例",
+      "builder": "products.example.actions:build",
+      "platforms": ["web"],
+      "index": "products/example/index.json"
+    }
+  }
+}

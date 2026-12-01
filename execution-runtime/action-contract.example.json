@@ -1,0 +1,43 @@
+{
+  "action_contract_version": 1,
+  "project_id": "example",
+  "version": "example-v1",
+  "note": "仅为新产品定义模板；项目未注册，动作未启用，定位与状态需实际采集实现。",
+  "actions": {
+    "example.field.fill": {
+      "id": "example.field.fill",
+      "project_id": "example",
+      "kind": "atomic",
+      "version": "example-v1",
+      "business_name": "填写名称并核对实际值，不提交",
+      "enabled": false,
+      "preconditions": "本项目目标表单可见、身份正确、字段唯一且可交互",
+      "success_conditions": {"web": "field_value_verified，由本项目观察器按实际值实现"},
+      "effects": {"kind": "page_interaction"},
+      "recovery": "当前节点失效时有界重读；不修正用户边界输入",
+      "verification": {"level": "unverified", "sources": [], "requires_current_page": true},
+      "input_parameters": {"web": ["name"]},
+      "outputs": ["实际字段值", "动作状态", "证据引用"],
+      "variants": {
+        "web": {"op": "fill", "region": "form", "field": "名称", "input": "name", "after": "field_value_verified", "timeout_ms": 3000}
+      }
+    },
+    "example.form.prepare": {
+      "id": "example.form.prepare",
+      "project_id": "example",
+      "kind": "composite",
+      "version": "example-v1",
+      "business_name": "准备表单，不提交",
+      "enabled": false,
+      "preconditions": "本项目表单可见，子动作前提满足",
+      "success_conditions": "每个子动作后置条件核验，独立预期另行判断",
+      "effects": {"kind": "page_interaction"},
+      "recovery": "保留子动作状态，不重新执行整个组合",
+      "verification": {"level": "unverified", "sources": [], "requires_current_page": true},
+      "outputs": ["子动作状态", "字段事实", "证据路径"],
+      "parameter_schema": {"web": {"properties": {"name": {"type": "string"}}, "required": ["name"]}},
+      "selection_parameters": [],
+      "members": {"web": [{"id": "name", "action": "example.field.fill"}]}
+    }
+  }
+}

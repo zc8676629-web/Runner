@@ -1,0 +1,21 @@
+{
+  "id": "example",
+  "name": "本地示例",
+  "adapter": "example",
+  "workspace": "../../..",
+  "allowed_origins": ["http://127.0.0.1:8765"],
+  "readiness_file": "action-library/products/example/frontend-readiness.json",
+  "bug_directory": "local/example/findings",
+  "bug_template": "tools/workbench/default-bug.md",
+  "runtime_directory": "local/example",
+  "actions_directory": "action-library/products/example",
+  "transport_header": "x-runner-token",
+  "entry_guard": {
+    "fallback_url": "{start_url}"
+  },
+  "browser_policy": {
+    "version": 1,
+    "background_new_tabs": true,
+    "close_owned_children": true
+  }
+}

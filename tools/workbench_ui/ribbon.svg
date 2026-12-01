@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silk" x1="0%" y1="35%" x2="80%" y2="75%">
+      <stop stop-color="#197e95"/>
+      <stop offset=".18" stop-color="#239eb0"/>
+      <stop offset=".32" stop-color="#b0f5ed"/>
+      <stop offset=".41" stop-color="#4bc1c8"/>
+      <stop offset=".53" stop-color="#137b91"/>
+      <stop offset=".70" stop-color="#339ea9"/>
+      <stop offset=".88" stop-color="#9be0d6"/>
+      <stop offset="1" stop-color="#478d9b"/>
+    </linearGradient>
+    <linearGradient id="reverse" x2="0.18" y2="1">
+      <stop stop-color="#7eeaff"/>
+      <stop offset=".08" stop-color="#29aecf"/>
+      <stop offset=".42" stop-color="#2b97a1"/>
+      <stop offset=".86" stop-color="#16718a"/>
+      <stop offset="1" stop-color="#75c2c2"/>
+    </linearGradient>
+    <radialGradient id="warmth" cx=".52" cy=".24" r=".76">
+      <stop stop-color="#ffeac0"/>
+      <stop offset=".33" stop-color="#ffd175"/>
+      <stop offset=".69" stop-color="#ecaa49"/>
+      <stop offset="1" stop-color="#dfa351" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#2584c3" stop-opacity=".15"/>
+      <stop offset=".31" stop-color="#c1faff"/>
+      <stop offset=".55" stop-color="#78edff" stop-opacity=".32"/>
+      <stop offset=".83" stop-color="#d0fcff"/>
+      <stop offset="1" stop-color="#8ebdff" stop-opacity=".14"/>
+    </linearGradient>
+    <path id="face" d="M-100 510 C155 535 323 100 618 128 S998 510 1262 202 S1560 36 1700 72 L1700 175 C1490 93 1440 232 1250 350 S880 502 626 220 S160 572 -100 589 Z"/>
+    <path id="fold" d="M-100 588 C155 601 395 14 626 220 S979 604 1250 350 S1540 112 1700 175 C1515 122 1446 364 1220 443 S878 436 609 245 S144 639 -100 608 Z"/>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        #face, #fold { animation: flow 15s ease-in-out infinite alternate; }
+        #fold { animation-name: roll; }
+        @keyframes flow { to { d: path('M-100 440 C167 542 359 217 606 160 S987 364 1240 238 S1530 22 1700 37 L1700 140 C1500 97 1440 280 1240 315 S885 407 630 236 S140 627 -100 528 Z'); } }
+        @keyframes roll { to { d: path('M-100 528 C153 643 401 100 630 236 S1010 494 1240 315 S1540 100 1700 140 C1515 122 1447 358 1235 396 S894 370 615 264 S130 674 -100 553 Z'); } }
+      }
+    </style>
+  </defs>
+  <path d="M530 421 C625 402 680 316 775 277 C858 243 916 279 927 329 C942 401 825 443 700 455 C617 463 558 453 530 421 Z" fill="url(#warmth)"/>
+  <use href="#fold" fill="url(#reverse)"/>
+  <use href="#face" fill="url(#silk)" stroke="url(#rim)" stroke-width="2"/>
+</svg>

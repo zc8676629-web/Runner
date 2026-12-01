@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+.idea/
+local/
+knowledge/
+action-library/versions/
+vendor/
+SOURCE-MANIFEST.json
